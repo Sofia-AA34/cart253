@@ -77,6 +77,7 @@ function draw() {
     createSand();
 
     for (let fish of fishes) {
+        biteFish(fish);
         wrapFish(fish);
         swimFish(fish);
         drawFish(fish);
@@ -178,4 +179,16 @@ function wrapFish(fish) {
     if ((fish.x + (fish.size / 2)) < 0 || fish.x - (fish.size / 2) > width) {
         fish.x = width - fish.x;
     }
+}
+
+// if the fish takes a bite of the traveler, touches it
+function biteFish(fish) {
+    for (let fish of fishes) {
+        const d = dist(traveler.x, traveler.y, fish.x, fish.y);
+        if (d < traveler.size / 2 + fish.size) {
+            // traveler shrinks in size 
+            traveler.size -= 0.5;
+        }
+    }
+
 }
