@@ -8,6 +8,8 @@
 
 "use strict";
 
+// Lava Level 
+
 const traveler = {
     fill: ('black'),
     // position
@@ -152,9 +154,6 @@ function addDrop() {
 function setup() {
     createCanvas(1400, 900);
 
-    // turn off the draw loop
-    noLoop();
-
     setTimeout(addDrop, dropDelay);
 }
 
@@ -242,11 +241,6 @@ function keyPressed() {
     }
 }
 
-// resume the draw loop when the user clicks
-function mouseClicked() {
-    loop();
-}
-
 // LEVEL 1 ---- lavaLevel
 // draws the ground the traveler will land on
 function drawWall(wall) {
@@ -273,17 +267,15 @@ function createLava(lava) {
 
     // check if the traveler touches the lava blocks
     if (
-        state === "lavaLevel" &&
         traveler.x + traveler.size / 2 >= lava.x && // left side
         traveler.x - traveler.size / 2 <= lava.x + lava.width && // right side
         traveler.y + traveler.size / 2 >= lava.y && // top
         traveler.y - traveler.size / 2 <= lava.y + lava.y + lava.height) { // bottom
-        deadLavaLevel();
+        returnOrigin();
     }
 }
 
-function deadLavaLevel() {
-    state = "deadLavaLevel";
+function returnOrigin() {
     traveler.fill = "#ff2200"; // changes to red
     traveler.x = random(traveler.x - 5, traveler.x + 5); // makes the traveler shake
 
@@ -291,7 +283,6 @@ function deadLavaLevel() {
         traveler.x = 50; // original spot
         traveler.y = 700;
         traveler.fill = 'black' // fill turns back to black
-        state = "lavaLevel"; // back to the lavaLevel / alive state again
     }, 1500); // ... 1.5s later 
 }
 
@@ -344,7 +335,7 @@ function overlapDrop(traveler, drop) {
     for (let drop of drops) {
         const d = dist(traveler.x, traveler.y, drop.x, drop.y);
         if (d < traveler.size / 2 + drop.size) {
-            deadLavaLevel();
+            returnOrigin();
         }
     }
 }
