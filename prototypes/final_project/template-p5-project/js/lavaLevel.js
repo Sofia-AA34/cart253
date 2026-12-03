@@ -122,30 +122,13 @@ const block6 = {
     height: 30,
 }
 
-const token1 = {
-    x: 80,
-    y: 250,
-}
-
-const token2 = {
-    x: 400,
-    y: 450,
-}
-
-const token3 = {
-    x: 720,
-    y: 310,
-}
-
-const token4 = {
-    x: 1080,
-    y: 650,
-}
-
-const token5 = {
-    x: 1300,
-    y: 350,
-}
+let tokens = [
+    { x: 80, y: 250, size: 20, fill: ("#01043d") },
+    { x: 400, y: 450, size: 20, fill: ("#01043d") },
+    { x: 720, y: 310, size: 20, fill: ("#01043d") },
+    { x: 1080, y: 650, size: 20, fill: ("#01043d") },
+    { x: 1300, y: 350, size: 20, fill: ("#01043d") }
+]
 
 // lava  drops 
 let drops = [];
@@ -219,11 +202,10 @@ function draw() {
         drawDrops(drop);
     }
 
-    createToken(token1);
-    createToken(token2);
-    createToken(token3);
-    createToken(token4);
-    createToken(token5);
+    for (const token of tokens) {
+        collectTokens(token);
+        drawToken(token);
+    }
 
 
     createTraveler();
@@ -383,10 +365,22 @@ function overlapBlockDrop(block, drop) {
     }
 }
 
-function createToken(token) {
+function drawToken(token) {
     push();
     noStroke();
-    fill("#1310b4");
-    ellipse(token.x, token.y, 30);
+    fill(token.fill);
+    ellipse(token.x, token.y, token.size);
     pop();
 }
+
+function collectTokens(token) {
+    for (let token of tokens) {
+        const d = dist(traveler.x, traveler.y, token.x, token.y);
+        if (d < traveler.size / 2 + token.size) {
+            const index = tokens.indexOf(token);
+            tokens.splice(index, 1);
+        }
+    }
+}
+
+
