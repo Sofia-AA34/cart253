@@ -11,7 +11,7 @@
 const traveler = {
     fill: ('black'),
     // position
-    x: 50,
+    x: 70,
     y: 700,
     size: 100,
     // movement - does not move at first
@@ -30,6 +30,31 @@ const sand = {
     y: 800,
     width: 1400,
     height: 100,
+}
+
+// shelter for the traveler 
+const shelter1 = { // left side
+    fill: ("#050334"),
+    x: 0,
+    y: 650,
+    width: 10,
+    height: 150,
+}
+
+const shelter2 = { // right side
+    fill: ("#050334"),
+    x: 130,
+    y: 650,
+    width: 10,
+    height: 150,
+}
+
+const shelter3 = { // top side
+    fill: ("#050334"),
+    x: 0,
+    y: 650,
+    width: 130,
+    height: 10,
 }
 
 let fishes = [];
@@ -96,6 +121,10 @@ function draw() {
     if (keyIsDown(LEFT_ARROW)) {
         traveler.x -= 3;
     }
+
+    shelter(shelter1);
+    shelter(shelter2);
+    shelter(shelter3);
 }
 
 
@@ -214,4 +243,11 @@ function returnOrigin() {
         traveler.fill = 'black' // fill turns back to black
         traveler.size = 100; // goes back to original size 
     }, 1500); // ... 1.5s later 
+}
+
+function shelter(shelter) {
+    push();
+    fill(shelter.fill);
+    rect(shelter.x, shelter.y, shelter.width, shelter.height);
+    pop();
 }
