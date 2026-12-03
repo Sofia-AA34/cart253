@@ -187,8 +187,23 @@ function biteFish(fish) {
         const d = dist(traveler.x, traveler.y, fish.x, fish.y);
         if (d < traveler.size / 2 + fish.size) {
             // traveler shrinks in size 
-            traveler.size -= 0.5;
+            traveler.size -= 0.05;
+        }
+
+        // constrains the traveler size so that when its too small, it doesn't grow but dies and reappears at the original position
+        if (traveler.size < 5) {
+            returnOrigin();
         }
     }
+}
 
+function returnOrigin() {
+    traveler.fill = "#ff2200"; // changes to red
+
+    setTimeout(function () {
+        traveler.x = 50; // original spot
+        traveler.y = 700;
+        traveler.fill = 'black' // fill turns back to black
+        traveler.size = 100; // goes back to original size 
+    }, 1500); // ... 1.5s later 
 }
