@@ -99,10 +99,19 @@ function setup() {
 function draw() {
     background("#8bace9");
     forceGravity();
+
     forceLand()
+
     createSand();
 
+    shelter(shelter1);
+    shelter(shelter2);
+    shelter(shelter3);
+
     for (let fish of fishes) {
+        bounceShelter(fish, shelter1);
+        bounceShelter(fish, shelter2);
+        bounceShelter(fish, shelter3);
         biteFish(fish);
         wrapFish(fish);
         swimFish(fish);
@@ -121,10 +130,6 @@ function draw() {
     if (keyIsDown(LEFT_ARROW)) {
         traveler.x -= 3;
     }
-
-    shelter(shelter1);
-    shelter(shelter2);
-    shelter(shelter3);
 }
 
 
@@ -250,4 +255,16 @@ function shelter(shelter) {
     fill(shelter.fill);
     rect(shelter.x, shelter.y, shelter.width, shelter.height);
     pop();
+}
+
+function bounceShelter(fish, shelter) {
+    // bounce off the shelter walls
+    if (
+        fish.x + fish.size / 2 >= shelter.x &&
+        fish.x - fish.size / 2 <= shelter.x + shelter.width &&
+        fish.y + fish.size / 2 >= shelter.y &&
+        fish.y - fish.size / 2 <= shelter.y + shelter.height) {
+        fish.velocity.x *= -1;
+        fish.velocity.y *= -1;
+    }
 }
