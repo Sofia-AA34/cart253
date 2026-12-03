@@ -88,7 +88,7 @@ function createFish() {
 function setup() {
     createCanvas(1400, 900);
 
-    for (let i = 0; i < 25; i++) {
+    for (let i = 0; i < 15; i++) {
         fishes.push(createFish());
     }
 }
