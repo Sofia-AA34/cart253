@@ -122,6 +122,31 @@ const block6 = {
     height: 30,
 }
 
+const token1 = {
+    x: 80,
+    y: 250,
+}
+
+const token2 = {
+    x: 400,
+    y: 450,
+}
+
+const token3 = {
+    x: 720,
+    y: 310,
+}
+
+const token4 = {
+    x: 1080,
+    y: 650,
+}
+
+const token5 = {
+    x: 1300,
+    y: 350,
+}
+
 // lava  drops 
 let drops = [];
 
@@ -193,6 +218,13 @@ function draw() {
         fallDrop(drop);
         drawDrops(drop);
     }
+
+    createToken(token1);
+    createToken(token2);
+    createToken(token3);
+    createToken(token4);
+    createToken(token5);
+
 
     createTraveler();
 
@@ -349,4 +381,12 @@ function overlapBlockDrop(block, drop) {
         const index = drops.indexOf(drop);
         drops.splice(index, 1);
     }
+}
+
+function createToken(token) {
+    push();
+    noStroke();
+    fill("#1310b4");
+    ellipse(token.x, token.y, 30);
+    pop();
 }
