@@ -21,7 +21,7 @@ const traveler = {
         x: 0,
         y: 0,
     },
-    gravity: 0.5,
+    gravity: 0.8,
     gravitySpeed: 0,
 }
 
@@ -213,11 +213,11 @@ function draw() {
     // move the traveler left and right
     // right
     if (keyIsDown(RIGHT_ARROW)) {
-        traveler.x += 3;
+        traveler.x += 6;
     }
     // to the left
     if (keyIsDown(LEFT_ARROW)) {
-        traveler.x -= 3;
+        traveler.x -= 6;
     }
 }
 
@@ -247,7 +247,7 @@ function forceGravity() {
 function keyPressed() {
     // arrow up
     if (keyCode === 38) {
-        traveler.gravitySpeed = -10;
+        traveler.gravitySpeed = -12;
     }
     // arrow down
     if (keyCode === 40) {
@@ -342,7 +342,7 @@ function drawDrops(drop) {
 }
 
 function fallDrop(drop) {
-    drop.y += 2;
+    drop.y += 4;
 }
 
 function overlapDrop(traveler, drop) {
