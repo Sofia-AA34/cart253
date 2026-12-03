@@ -45,6 +45,14 @@ function createFish() {
             g: random(0, 255),
             b: random(0, 255),
         },
+        velocity: {
+            x: random(-5, 5),
+            y: random(-3, 3),
+        },
+        acceleration: {
+            x: random(-0.1, 0.2),
+            y: random(-0.1, 0.2),
+        }
     };
     return newFish;
 }
@@ -69,6 +77,7 @@ function draw() {
     createSand();
 
     for (let fish of fishes) {
+        swimFish(fish);
         drawFish(fish);
     }
 
@@ -142,4 +151,19 @@ function drawFish(fish) {
     fill(fish.fill.r, fish.fill.g, fish.fill.b);
     ellipse(fish.x, fish.y, fish.size);
     pop();
+}
+
+function swimFish(fish) {
+    // moves the fish by its velocity 
+    fish.x += fish.velocity.x;
+    fish.y += fish.velocity.y;
+
+    // adds an acceleration the fish velocity 
+    fish.velocity.x += fish.acceleration.x;
+    fish.velocity.y += fish.acceleration.y;
+
+    // constrains the fish velocity - doesnt go too fast
+    fish.velocity.x = constrain(fish.velocity.x, -5, 5);
+    fish.velocity.y = constrain(fish.velocity.y, -3, 3);
+
 }
