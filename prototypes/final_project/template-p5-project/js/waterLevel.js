@@ -77,6 +77,7 @@ function draw() {
     createSand();
 
     for (let fish of fishes) {
+        wrapFish(fish);
         swimFish(fish);
         drawFish(fish);
     }
@@ -165,5 +166,11 @@ function swimFish(fish) {
     // constrains the fish velocity - doesnt go too fast
     fish.velocity.x = constrain(fish.velocity.x, -5, 5);
     fish.velocity.y = constrain(fish.velocity.y, -3, 3);
+}
 
+function wrapFish(fish) {
+    // right or left
+    if ((fish.x + (fish.size / 2)) < 0 || fish.x - (fish.size / 2) > width) {
+        fish.x = width - fish.x;
+    }
 }
