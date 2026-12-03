@@ -37,8 +37,8 @@ let fishes = [];
 // creates and returns a randomized fish that will come from ...? random rectangle space?
 function createFish() {
     const newFish = {
-        x: random(0, 200),
-        y: random(0, 200),
+        x: random(500, 1200),
+        y: random(400, 600),
         size: random(50, 100),
         fill: {
             r: random(0, 255),
@@ -50,8 +50,8 @@ function createFish() {
             y: random(-3, 3),
         },
         acceleration: {
-            x: random(-0.1, 0.2),
-            y: random(-0.1, 0.2),
+            x: random(-0.01, 0.02),
+            y: random(-0.01, 0.02),
         }
     };
     return newFish;
@@ -167,7 +167,7 @@ function swimFish(fish) {
     fish.velocity.x = constrain(fish.velocity.x, -5, 5);
     fish.velocity.y = constrain(fish.velocity.y, -3, 3);
 
-    // bottom and top
+    // bounce bottom and top
     if (fish.y - (fish.size / 2) < 0 || fish.y + (fish.size / 2) > sand.y) {
         fish.velocity.y *= -1;
     }
