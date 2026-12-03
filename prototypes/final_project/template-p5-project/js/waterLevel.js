@@ -166,6 +166,11 @@ function swimFish(fish) {
     // constrains the fish velocity - doesnt go too fast
     fish.velocity.x = constrain(fish.velocity.x, -5, 5);
     fish.velocity.y = constrain(fish.velocity.y, -3, 3);
+
+    // bottom and top
+    if (fish.y - (fish.size / 2) < 0 || fish.y + (fish.size / 2) > sand.y) {
+        fish.velocity.y *= -1;
+    }
 }
 
 function wrapFish(fish) {
