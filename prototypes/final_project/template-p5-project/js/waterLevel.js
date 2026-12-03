@@ -243,7 +243,7 @@ function returnOrigin() {
     traveler.fill = "#ff2200"; // changes to red
 
     setTimeout(function () {
-        traveler.x = 50; // original spot
+        traveler.x = 70; // original spot
         traveler.y = 700;
         traveler.fill = 'black' // fill turns back to black
         traveler.size = 100; // goes back to original size 
@@ -260,10 +260,9 @@ function shelter(shelter) {
 function bounceShelter(fish, shelter) {
     // bounce off the shelter walls
     if (
-        fish.x + fish.size / 2 >= shelter.x &&
-        fish.x - fish.size / 2 <= shelter.x + shelter.width &&
-        fish.y + fish.size / 2 >= shelter.y &&
-        fish.y - fish.size / 2 <= shelter.y + shelter.height) {
+        fish.x + fish.size / 2 >= shelter.x - 30 && //left
+        fish.x - fish.size / 2 <= shelter.x + shelter.width + 30 && //right
+        fish.y + fish.size / 2 >= shelter.y + shelter.height) {
         fish.velocity.x *= -1;
         fish.velocity.y *= -1;
     }
