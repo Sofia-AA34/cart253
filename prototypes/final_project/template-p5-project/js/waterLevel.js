@@ -74,6 +74,7 @@ function setup() {
 function draw() {
     background("#8bace9");
     forceGravity();
+    forceLand()
     createSand();
 
     for (let fish of fishes) {
@@ -119,6 +120,13 @@ function forceGravity() {
     traveler.gravitySpeed += traveler.gravity;
     traveler.x += traveler.velocity.x;
     traveler.y += traveler.velocity.y + traveler.gravitySpeed;
+}
+
+function forceLand() {
+    const land = (height - sand.height)
+    if (traveler.y + traveler.size / 2 >= land) {
+        traveler.y = land - traveler.size / 2;
+    }
 }
 
 // makes the traveler move with the keyboards arrows
