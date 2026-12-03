@@ -55,8 +55,9 @@ function createFish() {
 function setup() {
     createCanvas(1400, 900);
 
-    // turn off the draw loop
-    noLoop();
+    for (let i = 0; i < 25; i++) {
+        fishes.push(createFish());
+    }
 }
 
 /**
@@ -67,28 +68,25 @@ function draw() {
     forceGravity();
     createSand();
 
-    for (let i = 0; i < 25; i++) {
-        fishes.push(createFish());
-    }
-
     for (let fish of fishes) {
         drawFish(fish);
+    }
 
+    // for all states
+    createTraveler();
+
+    // move the traveler left and right
+    // right
+    if (keyIsDown(RIGHT_ARROW)) {
+        traveler.x += 3;
+    }
+    // to the left
+    if (keyIsDown(LEFT_ARROW)) {
+        traveler.x -= 3;
     }
 }
 
-// for all states
-createTraveler();
 
-// move the traveler left and right
-// right
-if (keyIsDown(RIGHT_ARROW)) {
-    traveler.x += 3;
-}
-// to the left
-if (keyIsDown(LEFT_ARROW)) {
-    traveler.x -= 3;
-}
 
 // for all levels
 // user 
@@ -100,9 +98,9 @@ function createTraveler() {
     ellipse(traveler.x, traveler.y, traveler.size);
     pop();
 
-    // constrain the y of the traveler for the ceilling
-    if (traveler.y - (traveler.size / 2) < (wallCeilling.y + wallCeilling.height))
-        traveler.gravitySpeed *= -1;
+    // // constrain the y of the traveler for the ceilling
+    // if (traveler.y - (traveler.size / 2) < (wallCeilling.y + wallCeilling.height))
+    //     traveler.gravitySpeed *= -1;
 }
 
 // implements gravity on the traveler (user)
@@ -124,11 +122,6 @@ function keyPressed() {
     }
 }
 
-// resume the draw loop when the user clicks
-function mouseClicked() {
-    loop();
-}
-
 // LEVEL 2 - waterLevel 
 function createSand() {
     push();
@@ -147,6 +140,6 @@ function drawFish(fish) {
     push();
     noStroke();
     fill(fish.fill.r, fish.fill.g, fish.fill.b);
-    ellispe(fish.x, fish.y, fish.size);
+    ellipse(fish.x, fish.y, fish.size);
     pop();
 }
