@@ -60,6 +60,8 @@ const shelter3 = { // top side
 let fishes = [];
 let nutriments = [];
 
+let nutrimentString = "💧";
+
 // creates and returns a randomized fish that will come from ...? random rectangle space?
 function createFish() {
     const newFish = {
@@ -85,9 +87,9 @@ function createFish() {
 
 function createNutriment() {
     const newNutriment = {
-        x: random(50, 1400),
-        y: random(50, 600),
-        size: 20,
+        x: random(50, 1350),
+        y: random(50, 800),
+        size: 30,
         fill: ("#f3f3f3"),
     };
     return newNutriment;
@@ -106,6 +108,9 @@ function setup() {
     for (let i = 0; i < 10; i++) {
         nutriments.push(createNutriment());
     }
+
+    // text settings 
+    textSize(30);
 }
 
 /**
@@ -292,5 +297,6 @@ function drawNutriment(nutriment) {
     noStroke();
     fill(nutriment.fill);
     ellipse(nutriment.x, nutriment.y, nutriment.size);
+    text(nutrimentString, nutriment.x - 15, nutriment.y + 11);
     pop();
 }
