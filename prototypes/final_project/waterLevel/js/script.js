@@ -139,6 +139,7 @@ function draw() {
     }
 
     for (let nutriment of nutriments) {
+        eatNutriment(nutriment);
         drawNutriment(nutriment);
     }
 
@@ -299,4 +300,18 @@ function drawNutriment(nutriment) {
     ellipse(nutriment.x, nutriment.y, nutriment.size);
     text(nutrimentString, nutriment.x - 15, nutriment.y + 11);
     pop();
+}
+
+function eatNutriment(nutriment) {
+    for (let nutriment of nutriments) {
+        const d = dist(traveler.x, traveler.y, nutriment.x, nutriment.y);
+        if (d < traveler.size / 2 + nutriment.size) {
+            // traveler grows  
+            traveler.size += 0.05;
+            // removes the eaten nutriment 
+            nutriments.splice(index, 1);
+            // created new nutriments (replacement)
+            nutriments.push(createNutriment());
+        }
+    }
 }
