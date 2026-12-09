@@ -58,6 +58,7 @@ const shelter3 = { // top side
 }
 
 let fishes = [];
+let nutriments = [];
 
 // creates and returns a randomized fish that will come from ...? random rectangle space?
 function createFish() {
@@ -82,6 +83,16 @@ function createFish() {
     return newFish;
 }
 
+function createNutriment() {
+    const newNutriment = {
+        x: random(50, 1400),
+        y: random(50, 600),
+        size: 20,
+        fill: ("#f3f3f3"),
+    };
+    return newNutriment;
+}
+
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
@@ -90,6 +101,10 @@ function setup() {
 
     for (let i = 0; i < 15; i++) {
         fishes.push(createFish());
+    }
+
+    for (let i = 0; i < 10; i++) {
+        nutriments.push(createNutriment());
     }
 }
 
@@ -116,6 +131,10 @@ function draw() {
         wrapFish(fish);
         swimFish(fish);
         drawFish(fish);
+    }
+
+    for (let nutriment of nutriments) {
+        drawNutriment(nutriment);
     }
 
     // for all states
@@ -266,4 +285,12 @@ function bounceShelter(fish, shelter) {
         fish.velocity.x *= -1;
         fish.velocity.y *= -1;
     }
+}
+
+function drawNutriment(nutriment) {
+    push();
+    noStroke();
+    fill(nutriment.fill);
+    ellipse(nutriment.x, nutriment.y, nutriment.size);
+    pop();
 }
