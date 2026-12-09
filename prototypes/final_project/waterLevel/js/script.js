@@ -155,6 +155,8 @@ function draw() {
     if (keyIsDown(LEFT_ARROW)) {
         traveler.x -= 3;
     }
+
+    nextLevel();
 }
 
 
@@ -314,5 +316,11 @@ function eatNutriment(nutriment) {
             // created new nutriments (replacement)
             nutriments.push(createNutriment());
         }
+    }
+}
+
+function nextLevel() {
+    if (traveler.x - traveler.size > width) {
+        window.open("../surfaceLevel/index.html", "_self");
     }
 }
