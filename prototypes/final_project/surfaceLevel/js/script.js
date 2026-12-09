@@ -37,9 +37,7 @@ function draw() {
     background("#8bace9");
     forceGravity();
 
-    forceLand()
-
-    createSand();
+    createSurface();
 
     // for all states
     createTraveler();
@@ -79,12 +77,6 @@ function forceGravity() {
     traveler.y += traveler.velocity.y + traveler.gravitySpeed;
 }
 
-function forceLand() {
-    const land = (height - sand.height)
-    if (traveler.y + traveler.size / 2 >= land) {
-        traveler.y = land - traveler.size / 2;
-    }
-}
 
 // makes the traveler move with the keyboards arrows
 function keyPressed() {
@@ -99,7 +91,7 @@ function keyPressed() {
 }
 
 // LEVEL 2 - waterLevel 
-function createSand() {
+function createSurface() {
     push();
     noStroke();
     fill(sand.fill);
