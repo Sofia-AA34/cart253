@@ -207,6 +207,8 @@ function draw() {
         drawToken(token);
     }
 
+    nextLevel();
+
 
     createTraveler();
 
@@ -221,7 +223,7 @@ function draw() {
     }
 }
 
-// for all levels
+
 // user 
 function createTraveler() {
     push();
@@ -383,4 +385,8 @@ function collectTokens(token) {
     }
 }
 
-
+function nextLevel() {
+    if (traveler.x - traveler.size > width) {
+        window.open("../waterLevel/index.html", "_self");
+    }
+}
