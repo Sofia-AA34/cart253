@@ -8,6 +8,9 @@
 
 "use strict";
 
+// Background image used for the surfaceLevel 
+let surfaceLevelImg; // burnt down forest
+
 const traveler = {
     fill: ('black'),
     // position
@@ -86,8 +89,11 @@ function createPerson() {
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
-function setup() {
+async function setup() {
     createCanvas(1400, 900);
+
+    // loads the backrgound image
+    surfaceLevelImg = await loadImage("assets/images/surfaceLevel.jpeg");
 
     setTimeout(addObstacle, obstacleDelay);
     setTimeout(addPerson, personDelay);
@@ -101,6 +107,8 @@ function setup() {
 */
 function draw() {
     background("#8494ab");
+
+    image(surfaceLevelImg, 0, 0);
     forceGravity();
 
     forceLand()
