@@ -8,6 +8,9 @@
 
 "use strict";
 
+// The image 
+let lavaLevelImg;
+
 // Lava Level 
 
 const traveler = {
@@ -159,8 +162,10 @@ function addDrop() {
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
-function setup() {
+async function setup() {
     createCanvas(1400, 900);
+
+    lavaLevelImg = await loadImage("assets/images/lava_Level.jpeg");
 
     setTimeout(addDrop, dropDelay);
 }
@@ -170,6 +175,8 @@ function setup() {
 */
 function draw() {
     background("#937d6e");
+
+    image(lavaLevelImg, 0, 0);
 
     forceGravity();
     forceLand();
