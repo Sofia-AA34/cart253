@@ -427,10 +427,10 @@ function createBlock(block) {
  */
 function overlapBlock(traveler, block) {
     return (
-        traveler.x - traveler.size / 2 < block.x + block.width &&
-        traveler.x + traveler.size / 2 > block.x &&
-        traveler.y - traveler.size / 2 < block.y + block.height &&
-        traveler.y + traveler.size / 2 > block.y
+        traveler.x - traveler.size / 2 < block.x + block.width && // right
+        traveler.x + traveler.size / 2 > block.x && // left
+        traveler.y - traveler.size / 2 < block.y + block.height && // bottom
+        traveler.y + traveler.size / 2 > block.y // top
     );
 }
 
