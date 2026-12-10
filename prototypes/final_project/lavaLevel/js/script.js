@@ -1,9 +1,23 @@
 /**
- * Title of Project
- * Author Name
+ * Sabotage
+ * Sofia Allashukurova
  * 
- * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
- * PLEASE REMOVE A GRADE FROM MY WORK IF IT'S GRADED!
+ * “Sabotage” is a series of exploration and adventure levels where you, 
+ * the Traveler, must collect tokens to progress. 
+ * You will start in the Underground, move through the Underwater, 
+ * reach the Surface and rise into Space. You will fight for your 
+ * survival as everything around you becomes a threat.
+ * 
+ * Ultimately, on the final level, Space, the tokens you collected 
+ * to survive become too heavy to carry, causing you to crash right back 
+ * where you started in the Underground. This prototype is my take on 
+ * self sabotage and greed: taking things that have never belonged to you 
+ * destroys the balance and leads to your own downfall. You were stuck in 
+ * a loop of your own making from the start.
+ * 
+ * In the first level, Underground, you must avoid the dripping lava 
+ * and lava pits. Remember to collect the cyan tokens, otherwise you 
+ * can’t access the next level.
  */
 
 "use strict";
