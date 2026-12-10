@@ -12,7 +12,7 @@ const traveler = {
     fill: ('white'),
     // position
     x: 70,
-    y: 200,
+    y: 0,
     size: 100,
     // movement - does not move at first
     velocity: {
@@ -46,6 +46,7 @@ function draw() {
     background("#010711");
     forceGravity();
 
+    stayOnPlatform();
     createPlatform();
 
     // for all states
@@ -101,4 +102,21 @@ function createPlatform() {
     fill(platform.fill);
     rect(platform.x, platform.y, platform.width, platform.height);
     pop();
+
+    if (
+        stayOnPlatform() &&
+        traveler.gravitySpeed > 0 && // traveler going down 
+        traveler.y < platform.y) {
+        traveler.y = platform.y - traveler.size / 2;
+        traveler.gravitySpeed = 0; // stops moving up or down 
+    }
+}
+
+function stayOnPlatform() {
+    return (
+        traveler.x - traveler.size / 2 < platform.x + platform.width &&
+        traveler.x + traveler.size / 2 > platform.x &&
+        traveler.y - traveler.size / 2 < platform.y + platform.height &&
+        traveler.y + traveler.size / 2 > platform.y
+    );
 }
