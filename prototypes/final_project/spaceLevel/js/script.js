@@ -23,77 +23,12 @@ const traveler = {
     gravitySpeed: 0,
 }
 
-const surface = {
-    fill: ("#1b2c08"),
-    x: 0,
-    y: 800,
-    width: 1400,
-    height: 100,
-}
-
-let obstacles = [];
-let people = [];
-let personString = "💣";
-
-// time between the obsacles 
-let obstacleDelay = 0.5 * 1500;
-let personDelay = 0.5 * 2000;
-
-function addObstacle() {
-    const obstacle = createObstacle();
-    obstacles.push(obstacle);
-
-    //set the new timeout 
-    setTimeout(addObstacle, obstacleDelay);
-}
-
-function createObstacle() {
-    const newObstacle = {
-        x: 1500,
-        y: random(0, 800),
-        width: 50,
-        height: random(100, 400),
-        fill: ("#2d1f07"),
-        velocity: {
-            x: -5,
-            y: 0,
-        }
-    };
-    return newObstacle;
-}
-
-function addPerson() {
-    const person = createPerson();
-    people.push(person);
-
-    setTimeout(addPerson, personDelay);
-}
-
-function createPerson() {
-    const newPerson = {
-        x: -200,
-        y: random(0, 800),
-        size: random(50, 150),
-        fill: ("#8d0606"),
-        velocity: {
-            x: random(1, 5),
-            y: random(-5, 5),
-        }
-    };
-    return newPerson;
-}
 
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
 function setup() {
     createCanvas(1400, 900);
-
-    setTimeout(addObstacle, obstacleDelay);
-    setTimeout(addPerson, personDelay);
-
-    // text settings 
-    textSize(50);
 }
 
 /**
@@ -102,30 +37,6 @@ function setup() {
 function draw() {
     background("#8494ab");
     forceGravity();
-
-    forceLand()
-
-    for (let obstacle of obstacles) {
-        if (
-            overlapObstacle(traveler, obstacle)) {
-            traveler.x = obstacle.x - traveler.size / 2;
-        }
-
-        moveObstacle(obstacle);
-        drawObstacle(obstacle);
-    }
-
-    for (let person of people) {
-        attackTraveler(person);
-        movePerson(person);
-        drawPerson(person);
-    }
-
-
-
-    createSurface();
-
-    nextLevel();
 
     // for all states
     createTraveler();
@@ -140,8 +51,6 @@ function draw() {
         traveler.x -= 3;
     }
 }
-
-
 
 // for all levels
 // user 
@@ -175,81 +84,5 @@ function keyPressed() {
     // arrow down
     if (keyCode === 40) {
         traveler.gravitySpeed = 10;
-    }
-}
-
-// LEVEL 2 - waterLevel 
-function createSurface() {
-    push();
-    noStroke();
-    fill(surface.fill);
-    rect(surface.x, surface.y, surface.width, surface.height);
-    pop();
-}
-
-function forceLand() {
-    const land = (height - surface.height)
-    if (traveler.y + traveler.size / 2 >= land) {
-        traveler.y = land - traveler.size / 2;
-    }
-}
-
-function drawObstacle(obstacle) {
-    push();
-    noStroke();
-    fill(obstacle.fill);
-    rect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);
-    pop();
-}
-
-function moveObstacle(obstacle) {
-    obstacle.x += obstacle.velocity.x;
-}
-
-function overlapObstacle(traveler, obstacle) {
-    return (
-        traveler.x + traveler.size / 2 > obstacle.x && // left side 
-        traveler.x - traveler.size / 2 < obstacle.x + obstacle.width && // right side
-        traveler.y + traveler.size / 2 > obstacle.y && // top 
-        traveler.y - traveler.size / 2 < obstacle.y + obstacle.height// bottom 
-    );
-}
-
-function drawPerson(person) {
-    push();
-    noStroke();
-    fill(person.fill);
-    ellipse(person.x, person.y, person.size);
-    text(personString, person.x - 15, person.y + 15);
-    pop();
-}
-
-function movePerson(person) {
-    person.x += person.velocity.x;
-    person.y += person.velocity.y;
-}
-
-function attackTraveler(person) {
-    for (let person of people) {
-        const d = dist(traveler.x, traveler.y, person.x, person.y);
-        if (d < traveler.size / 2 + person.size) {
-            returnOrigin();
-        }
-    }
-}
-
-function returnOrigin() {
-    traveler.fill = "#ff2200"; // changes to red
-    traveler.size += 0.5;
-
-    setTimeout(function () {
-        traveler.fill = 'black' // fill turns back to black
-        window.open("../surfaceLevel/index.html", "_self");
-    }, 2000); // ... 1.5s later 
-}
-
-function nextLevel() {
-    if (traveler.x - traveler.size > width) {
-        window.open("../spaceLevel/index.html", "_self");
     }
 }
