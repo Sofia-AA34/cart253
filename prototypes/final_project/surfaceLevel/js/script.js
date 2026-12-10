@@ -24,11 +24,39 @@ const traveler = {
 }
 
 const surface = {
-    fill: ("#3b1d08"),
+    fill: ("#1b2c08"),
     x: 0,
     y: 800,
     width: 1400,
     height: 100,
+}
+
+let obstacles = [];
+
+// time between the obsacles 
+let obstacleDelay = 0.5 * 1000;
+
+function addObstacle() {
+    const obstacle = createObstacle();
+    obstacles.push(obstacle);
+
+    //set the new timeout 
+    setTimeout(addObstacle, obstacleDelay);
+}
+
+function createObstacle() {
+    const newObstacle = {
+        x: 1500,
+        y: random(0, 800),
+        width: 50,
+        height: random(50, 200),
+        fill: ("#79bf28"),
+        velocity: {
+            x: -5,
+            y: 0,
+        }
+    };
+    return newObstacle;
 }
 
 /**
@@ -36,18 +64,24 @@ const surface = {
 */
 function setup() {
     createCanvas(1400, 900);
+
+    setTimeout(addObstacle, obstacleDelay);
 }
 
 /**
  * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
 */
 function draw() {
-    background("#8bace9");
+    background("#8494ab");
     forceGravity();
 
     forceLand()
 
     createSurface();
+
+    for (let obstacle of obstacles) {
+        drawObstacle(obstacle);
+    }
 
     // for all states
     createTraveler();
@@ -96,7 +130,7 @@ function keyPressed() {
     }
     // arrow down
     if (keyCode === 40) {
-        traveler.gravitySpeed = 5;
+        traveler.gravitySpeed = 10;
     }
 }
 
@@ -114,4 +148,12 @@ function forceLand() {
     if (traveler.y + traveler.size / 2 >= land) {
         traveler.y = land - traveler.size / 2;
     }
+}
+
+function drawObstacle(obstacle) {
+    push();
+    noStroke();
+    fill(obstacle.fill);
+    rect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);
+    pop();
 }
