@@ -12,7 +12,11 @@ Ultimately, on the final level, Space, the tokens you collected to survive becom
 
 In the first level, Underground, you must avoid the dripping lava and lava pits. Remember to collect the cyan tokens, otherwise you can’t access the next level. Use the arrows on your keyboard to move.
 
- In the second level, Underwater, you must escape the angry shoal of fish. Remember to collect white cyan tokens, otherwise you can’t access the next level. Use the arrows on your keyboard to move.
+In the second level, Underwater, you must escape the angry shoal of fish. Remember to collect white cyan tokens, otherwise you can’t access the next level. Use the arrows on your keyboard to move.
+
+In the third level, Surface, you must avoid the bombs launched at you while getting past the obstacles in your way. Remember to collect the yellow tokens, 
+otherwise you can’t access the next level. Use the 
+arrows on your keyboard to move.
 
 ## Attribution
 
