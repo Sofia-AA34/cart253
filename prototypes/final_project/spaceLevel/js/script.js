@@ -8,6 +8,9 @@
 
 "use strict";
 
+// Background image used for the Space Level 
+let spaceLevelImg; // space 
+
 const traveler = {
     fill: ('white'),
     // position
@@ -73,8 +76,11 @@ function createMeteor() {
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
-function setup() {
+async function setup() {
     createCanvas(1400, 900);
+
+    // loads the backrgound image
+    spaceLevelImg = await loadImage("assets/images/spaceLevel.jpeg");
 
     setTimeout(addMeteor, meteorDelay);
 }
@@ -84,6 +90,11 @@ function setup() {
 */
 function draw() {
     background("#010711");
+
+
+
+    image(spaceLevelImg, 0, 0);
+
     forceGravity();
 
     stayOnPlatform();

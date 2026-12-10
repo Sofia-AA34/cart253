@@ -1,6 +1,6 @@
 /**
- * Title of Project
- * Author Name
+ * Sabotage
+ * Sofia Allashukurova
  * 
  * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
  * PLEASE REMOVE A GRADE FROM MY WORK IF IT'S GRADED!
@@ -24,7 +24,7 @@ const traveler = {
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
-function setup() {
+async function setup() {
     createCanvas(1400, 900);
 }
 
