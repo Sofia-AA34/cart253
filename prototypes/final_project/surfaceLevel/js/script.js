@@ -23,6 +23,14 @@ const traveler = {
     gravitySpeed: 0,
 }
 
+const surface = {
+    fill: ("#3b1d08"),
+    x: 0,
+    y: 800,
+    width: 1400,
+    height: 100,
+}
+
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
@@ -36,6 +44,8 @@ function setup() {
 function draw() {
     background("#8bace9");
     forceGravity();
+
+    forceLand()
 
     createSurface();
 
@@ -94,12 +104,14 @@ function keyPressed() {
 function createSurface() {
     push();
     noStroke();
-    fill(sand.fill);
-    rect(sand.x, sand.y, sand.width, sand.height);
+    fill(surface.fill);
+    rect(surface.x, surface.y, surface.width, surface.height);
     pop();
+}
 
-    const surface = (height - sand.height)
-    if (traveler.y + traveler.size / 2 >= surface) {
-        traveler.y = surface - traveler.size / 2;
+function forceLand() {
+    const land = (height - surface.height)
+    if (traveler.y + traveler.size / 2 >= land) {
+        traveler.y = land - traveler.size / 2;
     }
 }
