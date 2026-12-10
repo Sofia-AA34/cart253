@@ -27,7 +27,7 @@ const traveler = {
 }
 
 const platform = {
-    fill: ('white'),
+    fill: ("#3f4b67"),
     x: 10,
     y: 500,
     width: 200,
@@ -37,11 +37,11 @@ const platform = {
 let meteors = [];
 
 let tokens = [
-    { x: 80, y: 750, size: 30, fill: ("#d6500d") },
-    { x: 400, y: 450, size: 30, fill: ("#d6500d") },
-    { x: 720, y: 310, size: 30, fill: ("#d6500d") },
-    { x: 1080, y: 650, size: 30, fill: ("#d6500d") },
-    { x: 1300, y: 350, size: 30, fill: ("#d6500d") }
+    { x: 80, y: 750, size: 30, fill: ("#f6230b") },
+    { x: 400, y: 450, size: 30, fill: ("#f6230b") },
+    { x: 720, y: 310, size: 30, fill: ("#f6230b") },
+    { x: 1080, y: 650, size: 30, fill: ("#f6230b") },
+    { x: 1300, y: 350, size: 30, fill: ("#f6230b") }
 ]
 
 // time between the meteors 
@@ -60,7 +60,7 @@ function createMeteor() {
         x: random(0, 1400),
         y: -200,
         size: random(50, 250),
-        fill: ("#615c65"),
+        fill: ("#480f77"),
         velocity: {
             x: random(-5, 5),
             y: random(1, 5),
@@ -213,7 +213,7 @@ function collectTokens(token) {
 
 function drawMeteor(meteor) {
     push();
-    stroke("#d6500d");
+    stroke("#ce764a");
     strokeWeight(5);
     fill(meteor.fill);
     ellipse(meteor.x, meteor.y, meteor.size);
