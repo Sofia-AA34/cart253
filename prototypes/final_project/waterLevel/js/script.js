@@ -65,6 +65,17 @@ let nutriments = [];
 
 let nutrimentString = "❤️";
 
+// Five white tokens the Traveler must collect
+// It is an array, but the coordinates aren't randomized   
+let tokens = [
+    // position , dimesion, color
+    { x: 80, y: 450, size: 30, fill: ("#ffffff") },
+    { x: 400, y: 50, size: 30, fill: ("#ffffff") },
+    { x: 720, y: 310, size: 30, fill: ("#ffffff") },
+    { x: 1080, y: 650, size: 30, fill: ("#ffffff") },
+    { x: 1300, y: 350, size: 30, fill: ("#ffffff") }
+]
+
 // creates and returns a randomized fish that will come from ...? random rectangle space?
 function createFish() {
     const newFish = {
@@ -111,7 +122,7 @@ async function setup() {
         fishes.push(createFish());
     }
 
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 3; i++) {
         nutriments.push(createNutriment());
     }
 
@@ -149,6 +160,12 @@ function draw() {
     for (let nutriment of nutriments) {
         eatNutriment(nutriment);
         drawNutriment(nutriment);
+    }
+
+    // tokens
+    for (const token of tokens) {
+        collectTokens(token);
+        drawToken(token);
     }
 
     // for all states
@@ -287,6 +304,7 @@ function returnOrigin() {
 
 function shelter(shelter) {
     push();
+    noStroke();
     fill(shelter.fill);
     rect(shelter.x, shelter.y, shelter.width, shelter.height);
     pop();
@@ -308,7 +326,7 @@ function drawNutriment(nutriment) {
     noStroke();
     fill(nutriment.fill);
     ellipse(nutriment.x, nutriment.y, nutriment.size);
-    text(nutrimentString, nutriment.x - 22, nutriment.y + 16);
+    text(nutrimentString, nutriment.x - 23, nutriment.y + 16);
     pop();
 }
 
@@ -327,8 +345,35 @@ function eatNutriment(nutriment) {
     }
 }
 
+/**
+ * Draws the cyan tokens the Traveler is supposed to collect 
+ */
+function drawToken(token) {
+    push();
+    noStroke();
+    fill(token.fill);
+    ellipse(token.x, token.y, token.size);
+    pop();
+}
+
+/**
+ * Checks if the Traveler touches the tokens
+ * If so, removes the touched token
+ */
+function collectTokens(token) {
+    for (let token of tokens) {
+        const d = dist(traveler.x, traveler.y, token.x, token.y);
+        if (d < traveler.size / 2 + token.size) {
+            const index = tokens.indexOf(token);
+            tokens.splice(index, 1); // erases the touched token 
+        }
+    }
+}
+
 function nextLevel() {
-    if (traveler.x - traveler.size > width) {
+    if (traveler.x - traveler.size > width &&
+        tokens.length == 0 // tokens array is empty
+    ) {
         window.open("../surfaceLevel/index.html", "_self");
     }
 }
