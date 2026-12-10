@@ -19,7 +19,6 @@ const traveler = {
         x: 3,
         y: 0,
     },
-
 }
 
 
@@ -35,8 +34,10 @@ function setup() {
 */
 function draw() {
     background("#ffffff");
+    nextLevel();
 
     moveTraveler();
+
 
     // for all states
     createTraveler();
@@ -58,5 +59,11 @@ function createTraveler() {
 
 function moveTraveler() {
     traveler.x += traveler.velocity.x;
+}
+
+function nextLevel() {
+    if (traveler.x - traveler.size > width) {
+        window.open("../endLevel/index.html", "_self");
+    }
 }
 
