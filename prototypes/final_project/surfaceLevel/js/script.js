@@ -49,7 +49,7 @@ function createObstacle() {
         x: 1500,
         y: random(0, 800),
         width: 50,
-        height: random(100, 350),
+        height: random(100, 400),
         fill: ("#2d1f07"),
         velocity: {
             x: -5,
@@ -78,9 +78,16 @@ function draw() {
     forceLand()
 
     for (let obstacle of obstacles) {
+        if (
+            overlapObstacle(traveler, obstacle)) {
+            traveler.x = obstacle.x - traveler.size / 2;
+        }
+
         moveObstacle(obstacle);
         drawObstacle(obstacle);
     }
+
+
 
     createSurface();
 
@@ -163,4 +170,13 @@ function drawObstacle(obstacle) {
 
 function moveObstacle(obstacle) {
     obstacle.x += obstacle.velocity.x;
+}
+
+function overlapObstacle(traveler, obstacle) {
+    return (
+        traveler.x + traveler.size / 2 > obstacle.x && // left side 
+        traveler.x - traveler.size / 2 < obstacle.x + obstacle.width && // right side
+        traveler.y + traveler.size / 2 > obstacle.y && // top 
+        traveler.y - traveler.size / 2 < obstacle.y + obstacle.height// bottom 
+    );
 }
