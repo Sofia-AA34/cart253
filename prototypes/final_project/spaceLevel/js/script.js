@@ -57,10 +57,14 @@ function createMeteor() {
         x: random(0, 1400),
         y: -200,
         size: random(50, 250),
-        fill: ("#353537"),
+        fill: ("#615c65"),
         velocity: {
             x: random(-5, 5),
             y: random(1, 5),
+        },
+        acceleration: {
+            x: random(-0.05, 0.1),
+            y: random(-0.05, 0.1),
         }
     };
     return newMeteor;
@@ -91,6 +95,7 @@ function draw() {
     }
 
     for (let meteor of meteors) {
+        fallMeteor(meteor);
         drawMeteor(meteor);
     }
 
@@ -187,7 +192,16 @@ function collectTokens(token) {
 function drawMeteor(meteor) {
     push();
     stroke("#d6500d");
+    strokeWeight(5);
     fill(meteor.fill);
-    rect(meteor.x, meteor.y, meteor.size);
+    ellipse(meteor.x, meteor.y, meteor.size);
     pop();
+}
+
+function fallMeteor(meteor) {
+    meteor.x += meteor.velocity.x;
+    meteor.y += meteor.velocity.y;
+
+    meteor.velocity.x += meteor.acceleration.x;
+    meteor.velocity.y += meteor.acceleration.y;
 }
