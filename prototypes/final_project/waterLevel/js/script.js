@@ -11,6 +11,11 @@
 // Background image used for the waterLevel 
 let waterLevelImg; // underwater
 
+// Text to display in the different corners of the canavs
+let welcomeString = "You survived! You are now in the Underwater. "
+let gameString = "Collect all the white tokens to unlock the exit. Careful, the fish bite. You can collect the red hearts ❤️ to heal.";
+let tauntString = "Is it getting harder to move yet?";
+
 const traveler = {
     fill: ('black'),
     // position
@@ -169,10 +174,34 @@ function draw() {
     }
 
 
-
     // for all states
     createTraveler();
     createCyanToken();
+
+    // text to display
+    push();
+    fill("white");
+    textAlign(CENTER, CENTER);
+    textSize(32);
+    text(welcomeString, width / 2, 100);
+    pop();
+
+    push();
+    fill("white");
+    textAlign(CENTER, CENTER);
+    textSize(28);
+    text(gameString, width / 2, 840);
+    pop();
+
+    push();
+    fill("white");
+    textAlign(CENTER, CENTER);
+    textSize(32);
+    text(tauntString, width / 2, 140);
+    pop();
+
+
+    nextLevel();
 
     // move the traveler left and right
     // right
@@ -183,8 +212,6 @@ function draw() {
     if (keyIsDown(LEFT_ARROW)) {
         traveler.x -= 3;
     }
-
-    nextLevel();
 }
 
 
