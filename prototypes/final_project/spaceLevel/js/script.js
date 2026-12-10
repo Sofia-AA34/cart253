@@ -9,10 +9,10 @@
 "use strict";
 
 const traveler = {
-    fill: ('black'),
+    fill: ('white'),
     // position
     x: 70,
-    y: 700,
+    y: 200,
     size: 100,
     // movement - does not move at first
     velocity: {
@@ -21,6 +21,14 @@ const traveler = {
     },
     gravity: 0.5,
     gravitySpeed: 0,
+}
+
+const platform = {
+    fill: ('white'),
+    x: 0,
+    y: 500,
+    width: 200,
+    height: 50,
 }
 
 
@@ -35,8 +43,10 @@ function setup() {
  * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
 */
 function draw() {
-    background("#8494ab");
+    background("#010711");
     forceGravity();
+
+    createPlatform();
 
     // for all states
     createTraveler();
@@ -56,7 +66,6 @@ function draw() {
 // user 
 function createTraveler() {
     push();
-    stroke("white");
     strokeWeight(5);
     fill(traveler.fill);
     ellipse(traveler.x, traveler.y, traveler.size);
@@ -85,4 +94,11 @@ function keyPressed() {
     if (keyCode === 40) {
         traveler.gravitySpeed = 10;
     }
+}
+
+function createPlatform() {
+    push();
+    fill(platform.fill);
+    rect(platform.x, platform.y, platform.width, platform.height);
+    pop();
 }
