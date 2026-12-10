@@ -33,6 +33,7 @@ const surface = {
 
 let obstacles = [];
 let people = [];
+let personString = "💣";
 
 // time between the obsacles 
 let obstacleDelay = 0.5 * 1500;
@@ -72,7 +73,7 @@ function createPerson() {
     const newPerson = {
         x: -200,
         y: random(0, 800),
-        size: random(50, 300),
+        size: random(50, 150),
         fill: ("#8d0606"),
         velocity: {
             x: random(1, 5),
@@ -90,6 +91,9 @@ function setup() {
 
     setTimeout(addObstacle, obstacleDelay);
     setTimeout(addPerson, personDelay);
+
+    // text settings 
+    textSize(50);
 }
 
 /**
@@ -112,6 +116,7 @@ function draw() {
     }
 
     for (let person of people) {
+        movePerson(person);
         drawPerson(person);
     }
 
@@ -214,5 +219,11 @@ function drawPerson(person) {
     noStroke();
     fill(person.fill);
     ellipse(person.x, person.y, person.size);
+    text(personString, person.x - 15, person.y + 15);
     pop();
+}
+
+function movePerson(person) {
+    person.x += person.velocity.x;
+    person.y += person.velocity.y;
 }
