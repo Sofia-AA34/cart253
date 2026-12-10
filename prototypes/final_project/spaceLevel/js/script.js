@@ -32,7 +32,7 @@ const platform = {
 }
 
 let tokens = [
-    { x: 80, y: 250, size: 30, fill: ("#d6500d") },
+    { x: 80, y: 750, size: 30, fill: ("#d6500d") },
     { x: 400, y: 450, size: 30, fill: ("#d6500d") },
     { x: 720, y: 310, size: 30, fill: ("#d6500d") },
     { x: 1080, y: 650, size: 30, fill: ("#d6500d") },
@@ -58,6 +58,7 @@ function draw() {
     createPlatform();
 
     for (let token of tokens) {
+        collectTokens(token);
         drawToken(token);
     }
 
@@ -139,4 +140,14 @@ function drawToken(token) {
     fill(token.fill);
     ellipse(token.x, token.y, token.size);
     pop();
+}
+
+function collectTokens(token) {
+    for (let token of tokens) {
+        const d = dist(traveler.x, traveler.y, token.x, token.y);
+        if (d < traveler.size / 2 + token.size) {
+            const index = tokens.indexOf(token);
+            tokens.splice(index, 1);
+        }
+    }
 }
