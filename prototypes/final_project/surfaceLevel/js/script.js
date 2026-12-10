@@ -27,7 +27,7 @@ const traveler = {
 }
 
 const surface = {
-    fill: ("#1b2c08"),
+    fill: ("#050e01"),
     x: 0,
     y: 800,
     width: 1400,
@@ -56,7 +56,7 @@ function createObstacle() {
         y: random(0, 800),
         width: 50,
         height: random(100, 400),
-        fill: ("#2d1f07"),
+        fill: ("#31ab12"),
         velocity: {
             x: -5,
             y: 0,
@@ -77,7 +77,7 @@ function createPerson() {
         x: -200,
         y: random(0, 800),
         size: random(50, 150),
-        fill: ("#8d0606"),
+        fill: ("#c70808"),
         velocity: {
             x: random(1, 5),
             y: random(-5, 5),
