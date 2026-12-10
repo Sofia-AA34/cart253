@@ -1,6 +1,6 @@
 /**
- * Title of Project
- * Author Name
+ * Sabotage
+ * Sofia Allashukurova
  * 
  * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
  * PLEASE REMOVE A GRADE FROM MY WORK IF IT'S GRADED!
@@ -37,6 +37,17 @@ const surface = {
 let obstacles = [];
 let people = [];
 let personString = "💣";
+
+// Five white tokens the Traveler must collect
+// It is an array, but the coordinates aren't randomized   
+let tokens = [
+    // position , dimesion, color
+    { x: 80, y: 450, size: 30, fill: ("#f2ff02") },
+    { x: 400, y: 50, size: 30, fill: ("#f2ff02") },
+    { x: 720, y: 310, size: 30, fill: ("#f2ff02") },
+    { x: 1080, y: 650, size: 30, fill: ("#f2ff02") },
+    { x: 1300, y: 350, size: 30, fill: ("#f2ff02") }
+]
 
 // time between the obsacles 
 let obstacleDelay = 0.5 * 1500;
@@ -129,7 +140,11 @@ function draw() {
         drawPerson(person);
     }
 
-
+    // white tokens
+    for (const token of tokens) {
+        collectTokens(token);
+        drawToken(token);
+    }
 
     createSurface();
 
@@ -256,8 +271,35 @@ function returnOrigin() {
     }, 2000); // ... 1.5s later 
 }
 
+/**
+ * Draws the white tokens the Traveler is supposed to collect 
+ */
+function drawToken(token) {
+    push();
+    noStroke();
+    fill(token.fill);
+    ellipse(token.x, token.y, token.size);
+    pop();
+}
+
+/**
+ * Checks if the Traveler touches the tokens
+ * If so, removes the touched token
+ */
+function collectTokens(token) {
+    for (let token of tokens) {
+        const d = dist(traveler.x, traveler.y, token.x, token.y);
+        if (d < traveler.size / 2 + token.size) {
+            const index = tokens.indexOf(token);
+            tokens.splice(index, 1); // erases the touched token 
+        }
+    }
+}
+
+
 function nextLevel() {
-    if (traveler.x - traveler.size > width) {
+    if (traveler.x - traveler.size > width &&
+        tokens.length == 0) {// tokens array is empty
         window.open("../spaceLevel/index.html", "_self");
     }
 }
