@@ -125,7 +125,7 @@ function draw() {
 
     createSurface();
 
-
+    nextLevel();
 
     // for all states
     createTraveler();
@@ -246,4 +246,10 @@ function returnOrigin() {
         traveler.fill = 'black' // fill turns back to black
         window.open("../surfaceLevel/index.html", "_self");
     }, 2000); // ... 1.5s later 
+}
+
+function nextLevel() {
+    if (traveler.x - traveler.size > width) {
+        window.open("../spaceLevel/index.html", "_self");
+    }
 }
