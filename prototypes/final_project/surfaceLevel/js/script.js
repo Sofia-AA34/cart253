@@ -32,9 +32,11 @@ const surface = {
 }
 
 let obstacles = [];
+let people = [];
 
 // time between the obsacles 
 let obstacleDelay = 0.5 * 1500;
+let personDelay = 0.5 * 2000;
 
 function addObstacle() {
     const obstacle = createObstacle();
@@ -59,6 +61,27 @@ function createObstacle() {
     return newObstacle;
 }
 
+function addPerson() {
+    const person = createPerson();
+    people.push(person);
+
+    setTimeout(addPerson, personDelay);
+}
+
+function createPerson() {
+    const newPerson = {
+        x: -200,
+        y: random(0, 800),
+        size: random(50, 300),
+        fill: ("#8d0606"),
+        velocity: {
+            x: random(1, 5),
+            y: random(-5, 5),
+        }
+    };
+    return newPerson;
+}
+
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
@@ -66,6 +89,7 @@ function setup() {
     createCanvas(1400, 900);
 
     setTimeout(addObstacle, obstacleDelay);
+    setTimeout(addPerson, personDelay);
 }
 
 /**
@@ -85,6 +109,10 @@ function draw() {
 
         moveObstacle(obstacle);
         drawObstacle(obstacle);
+    }
+
+    for (let person of people) {
+        drawPerson(person);
     }
 
 
@@ -179,4 +207,12 @@ function overlapObstacle(traveler, obstacle) {
         traveler.y + traveler.size / 2 > obstacle.y && // top 
         traveler.y - traveler.size / 2 < obstacle.y + obstacle.height// bottom 
     );
+}
+
+function drawPerson(person) {
+    push();
+    noStroke();
+    fill(person.fill);
+    ellipse(person.x, person.y, person.size);
+    pop();
 }
