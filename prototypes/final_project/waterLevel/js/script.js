@@ -28,7 +28,7 @@ const traveler = {
 
 // WATER LEVEL
 const sand = {
-    fill: ("#cab993"),
+    fill: ("#021e19"),
     x: 0,
     y: 800,
     width: 1400,
@@ -37,7 +37,7 @@ const sand = {
 
 // shelter for the traveler 
 const shelter1 = { // left side
-    fill: ("#050334"),
+    fill: ("#ffffff"),
     x: 0,
     y: 650,
     width: 10,
@@ -45,7 +45,7 @@ const shelter1 = { // left side
 }
 
 const shelter2 = { // right side
-    fill: ("#050334"),
+    fill: ("#ffffff"),
     x: 130,
     y: 650,
     width: 10,
@@ -53,7 +53,7 @@ const shelter2 = { // right side
 }
 
 const shelter3 = { // top side
-    fill: ("#050334"),
+    fill: ("#ffffff"),
     x: 0,
     y: 650,
     width: 130,
@@ -63,7 +63,7 @@ const shelter3 = { // top side
 let fishes = [];
 let nutriments = [];
 
-let nutrimentString = "💧";
+let nutrimentString = "❤️";
 
 // creates and returns a randomized fish that will come from ...? random rectangle space?
 function createFish() {
@@ -93,7 +93,7 @@ function createNutriment() {
         x: random(50, 1350),
         y: random(50, 800),
         size: 30,
-        fill: ("#f3f3f3"),
+        fill: ("#ffffff"),
     };
     return newNutriment;
 }
@@ -116,7 +116,7 @@ async function setup() {
     }
 
     // text settings 
-    textSize(30);
+    textSize(45);
 }
 
 /**
@@ -308,7 +308,7 @@ function drawNutriment(nutriment) {
     noStroke();
     fill(nutriment.fill);
     ellipse(nutriment.x, nutriment.y, nutriment.size);
-    text(nutrimentString, nutriment.x - 15, nutriment.y + 11);
+    text(nutrimentString, nutriment.x - 22, nutriment.y + 16);
     pop();
 }
 
