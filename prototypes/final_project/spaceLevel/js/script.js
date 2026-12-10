@@ -2,8 +2,10 @@
  * Sabotage
  * Sofia Allashukurova
  * 
- * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
- * PLEASE REMOVE A GRADE FROM MY WORK IF IT'S GRADED!
+ * In the last level, Space, you must avoid the falling 
+ * celestial bodies. Remember to collect the red tokens, 
+ * otherwise you can’t access the next level. Use the arrows 
+ * on your keyboard to move.
  */
 
 "use strict";
@@ -51,7 +53,7 @@ let tokens = [
 ]
 
 // time between the meteors 
-let meteorDelay = 0.5 * 2000;
+let meteorDelay = 0.5 * 2500;
 
 function addMeteor() {
     const meteor = createMeteor();
