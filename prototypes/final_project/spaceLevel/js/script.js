@@ -143,6 +143,9 @@ function draw() {
 
     // for all states
     createTraveler();
+    createCyanToken();
+    createWhiteToken();
+    createYellowToken();
 
     // move the traveler left and right
     // right
@@ -273,6 +276,36 @@ function returnOrigin() {
         traveler.x = 100;
         traveler.y = 400;
     }, 2000); // ... 1.5s later 
+}
+
+/**
+ * Draws the cyan token the Traveler has collected in the previous Levels 
+ */
+function createCyanToken() {
+    push();
+    fill("#0bc8ed");
+    ellipse(traveler.x + 10, traveler.y - 10, 30) // always on the Traveler
+    pop();
+}
+
+/**
+ * Draws the white token the Traveler has collected in the previous Levels 
+ */
+function createWhiteToken() {
+    push();
+    fill("#ffffff");
+    ellipse(traveler.x - 10, traveler.y - 10, 30) // always on the Traveler
+    pop();
+}
+
+/**
+ * Draws the yellow token the Traveler has collected in the previous Levels 
+ */
+function createYellowToken() {
+    push();
+    fill("#f2ff02");
+    ellipse(traveler.x, traveler.y + 10, 30) // always on the Traveler
+    pop();
 }
 
 function nextLevel() {
