@@ -71,10 +71,6 @@ function createMeteor() {
             x: random(-5, 5),
             y: random(1, 5),
         },
-        acceleration: {
-            x: random(-0.05, 0.1),
-            y: random(0.05, 0.1),
-        }
     };
     return newMeteor;
 }
@@ -184,7 +180,7 @@ function forceGravity() {
 function keyPressed() {
     // arrow up
     if (keyCode === 38) {
-        traveler.gravitySpeed = -10;
+        traveler.gravitySpeed = -7;
     }
     // arrow down
     if (keyCode === 40) {
@@ -254,9 +250,6 @@ function drawMeteor(meteor) {
 function fallMeteor(meteor) {
     meteor.x += meteor.velocity.x;
     meteor.y += meteor.velocity.y;
-
-    meteor.velocity.x += meteor.acceleration.x;
-    meteor.velocity.y += meteor.acceleration.y;
 }
 
 function hitTraveler(meteor) {
