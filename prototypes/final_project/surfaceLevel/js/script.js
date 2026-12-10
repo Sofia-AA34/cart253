@@ -11,6 +11,11 @@
 // Background image used for the surfaceLevel 
 let surfaceLevelImg; // burnt down forest
 
+// Text to display in the different corners of the canavs
+let welcomeString = "Can you keep up now? This is the Surface."
+let gameString = "Collect all the yellow tokens to unlock the exit. Hurry, the bombs are getting near.";
+let tauntString = "Starting to feel the extra weight?";
+
 const traveler = {
     fill: ('black'),
     // position
@@ -22,7 +27,7 @@ const traveler = {
         x: 0,
         y: 0,
     },
-    gravity: 0.5,
+    gravity: 0.8,
     gravitySpeed: 0,
 }
 
@@ -155,6 +160,28 @@ function draw() {
     createCyanToken();
     createWhiteToken();
 
+    // text to display
+    push();
+    fill("#420404");
+    textAlign(CENTER, CENTER);
+    textSize(40);
+    text(welcomeString, width / 2, 100);
+    pop();
+
+    push();
+    fill("white");
+    textAlign(CENTER, CENTER);
+    textSize(35);
+    text(gameString, width / 2, 850);
+    pop();
+
+    push();
+    fill("#420404");
+    textAlign(CENTER, CENTER);
+    textSize(37);
+    text(tauntString, width / 2, 140);
+    pop();
+
     // move the traveler left and right
     // right
     if (keyIsDown(RIGHT_ARROW)) {
@@ -195,11 +222,7 @@ function forceGravity() {
 function keyPressed() {
     // arrow up
     if (keyCode === 38) {
-        traveler.gravitySpeed = -10;
-    }
-    // arrow down
-    if (keyCode === 40) {
-        traveler.gravitySpeed = 10;
+        traveler.gravitySpeed = -8;
     }
 }
 
