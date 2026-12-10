@@ -463,6 +463,7 @@ function collectTokens(token) {
  */
 function createCyanToken() {
     push();
+    noStroke();
     fill("#0bc8ed");
     ellipse(traveler.x + 10, traveler.y - 10, 30) // always on the Traveler
     pop();

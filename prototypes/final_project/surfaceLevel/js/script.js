@@ -152,6 +152,8 @@ function draw() {
 
     // for all states
     createTraveler();
+    createCyanToken();
+    createWhiteToken();
 
     // move the traveler left and right
     // right
@@ -296,10 +298,32 @@ function collectTokens(token) {
     }
 }
 
+/**
+ * Draws the cyan token the Traveler has collected in the previous Level 
+ */
+function createCyanToken() {
+    push();
+    noStroke();
+    fill("#0bc8ed");
+    ellipse(traveler.x + 10, traveler.y - 10, 30) // always on the Traveler
+    pop();
+}
+
+/**
+ * Draws the cyan token the Traveler has collected in the previous Level 
+ */
+function createWhiteToken() {
+    push();
+    noStroke();
+    fill("#ffffff");
+    ellipse(traveler.x - 10, traveler.y - 10, 30) // always on the Traveler
+    pop();
+}
+
 
 function nextLevel() {
     if (traveler.x - traveler.size > width &&
-        tokens.length == 0) {// tokens array is empty
+        tokens.length == 0) { // tokens array is empty
         window.open("../spaceLevel/index.html", "_self");
     }
 }
