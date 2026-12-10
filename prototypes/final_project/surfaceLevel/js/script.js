@@ -116,6 +116,7 @@ function draw() {
     }
 
     for (let person of people) {
+        attackTraveler(person);
         movePerson(person);
         drawPerson(person);
     }
@@ -226,4 +227,23 @@ function drawPerson(person) {
 function movePerson(person) {
     person.x += person.velocity.x;
     person.y += person.velocity.y;
+}
+
+function attackTraveler(person) {
+    for (let person of people) {
+        const d = dist(traveler.x, traveler.y, person.x, person.y);
+        if (d < traveler.size / 2 + person.size) {
+            returnOrigin();
+        }
+    }
+}
+
+function returnOrigin() {
+    traveler.fill = "#ff2200"; // changes to red
+
+    setTimeout(function () {
+        traveler.x = 1000;
+        traveler.y = 500;
+        traveler.fill = 'black' // fill turns back to black
+    }, 1500); // ... 1.5s later 
 }
