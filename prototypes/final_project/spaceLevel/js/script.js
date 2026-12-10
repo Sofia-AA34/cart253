@@ -1,6 +1,6 @@
 /**
- * Title of Project
- * Author Name
+ * Sabotage
+ * Sofia Allashukurova
  * 
  * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
  * PLEASE REMOVE A GRADE FROM MY WORK IF IT'S GRADED!
@@ -10,6 +10,12 @@
 
 // Background image used for the Space Level 
 let spaceLevelImg; // space 
+
+// Text to display in the different corners of the canavs
+let welcomeString = "Well, there's not much higher you can go, is there?"
+let gameString = "You know what to do by now. Be careful around the meteors, you might get burned.";
+let tauntString = "Have you had enough already? You can barely move as it is…";
+
 
 const traveler = {
     fill: ('white'),
@@ -110,6 +116,28 @@ function draw() {
         fallMeteor(meteor);
         drawMeteor(meteor);
     }
+
+    // text to display
+    push();
+    fill("#ffffff");
+    textAlign(CENTER, CENTER);
+    textSize(40);
+    text(welcomeString, 470, 100);
+    pop();
+
+    push();
+    fill("white");
+    textAlign(CENTER, CENTER);
+    textSize(36);
+    text(gameString, width / 2, 850);
+    pop();
+
+    push();
+    fill("#ffffff");
+    textAlign(CENTER, CENTER);
+    textSize(30);
+    text(tauntString, 440, 150);
+    pop();
 
     nextLevel();
 
