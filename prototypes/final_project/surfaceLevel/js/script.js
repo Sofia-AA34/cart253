@@ -242,8 +242,7 @@ function returnOrigin() {
     traveler.fill = "#ff2200"; // changes to red
 
     setTimeout(function () {
-        traveler.x = 1000;
-        traveler.y = 500;
         traveler.fill = 'black' // fill turns back to black
+        window.open("../surfaceLevel/index.html", "_self");
     }, 1500); // ... 1.5s later 
 }
