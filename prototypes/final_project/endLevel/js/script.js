@@ -9,15 +9,15 @@
 "use strict";
 
 const traveler = {
-    fill: ('black'),
+    fill: ('white'),
     // position
-    x: -200,
-    y: 450,
-    size: 300,
+    x: 1500,
+    y: 0,
+    size: 100,
     // movement
     velocity: {
-        x: 3,
-        y: 0,
+        x: -5,
+        y: 3,
     },
 }
 
@@ -32,8 +32,9 @@ function setup() {
  * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
 */
 function draw() {
-    background("#b00000");
+    background("#010711");
 
+    fallTraveler();
     // for all states
     createTraveler();
 }
@@ -50,4 +51,9 @@ function createTraveler() {
     // // constrain the y of the traveler for the ceilling
     // if (traveler.y - (traveler.size / 2) < (wallCeilling.y + wallCeilling.height))
     //     traveler.gravitySpeed *= -1;
+}
+
+function fallTraveler() {
+    traveler.x += traveler.velocity.x;
+    traveler.y += traveler.velocity.y;
 }
