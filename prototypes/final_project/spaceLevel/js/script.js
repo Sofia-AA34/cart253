@@ -100,6 +100,8 @@ function draw() {
         drawMeteor(meteor);
     }
 
+    nextLevel();
+
     // for all states
     createTraveler();
 
