@@ -64,7 +64,7 @@ function createMeteor() {
         },
         acceleration: {
             x: random(-0.05, 0.1),
-            y: random(-0.05, 0.1),
+            y: random(0.05, 0.1),
         }
     };
     return newMeteor;
@@ -95,6 +95,7 @@ function draw() {
     }
 
     for (let meteor of meteors) {
+        hitTraveler(meteor);
         fallMeteor(meteor);
         drawMeteor(meteor);
     }
@@ -212,4 +213,23 @@ function fallMeteor(meteor) {
 
     meteor.velocity.x += meteor.acceleration.x;
     meteor.velocity.y += meteor.acceleration.y;
+}
+
+function hitTraveler(meteor) {
+    for (let meteor of meteors) {
+        const d = dist(traveler.x, traveler.y, meteor.x, meteor.y);
+        if (d < traveler.size / 2 + meteor.size / 2) {
+            returnOrigin();
+        }
+    }
+}
+
+function returnOrigin() {
+    traveler.fill = "#ff2200"; // changes to red
+
+    setTimeout(function () {
+        traveler.fill = 'white' // fill turns back to black
+        traveler.x = 70;
+        traveler.y = 400;
+    }, 2000); // ... 1.5s later 
 }
