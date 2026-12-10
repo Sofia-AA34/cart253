@@ -11,6 +11,11 @@
 // The image 
 let lavaLevelImg;
 
+// text
+let welcomeString = "Welcome to the Underground!"
+let gameString = "Collect all the cyan tokens to unlock the exit. Beware of the lava!";
+let endString = "EXIT -->";
+
 // Lava Level 
 
 const traveler = {
@@ -50,7 +55,7 @@ const lava1 = {
     x: 200,
     y: 700,
     width: 200,
-    height: 300,
+    height: 150,
 }
 
 const lava2 = {
@@ -213,6 +218,29 @@ function draw() {
         collectTokens(token);
         drawToken(token);
     }
+
+    // text to display
+    push();
+    fill("white");
+    textAlign(CENTER, CENTER);
+    textSize(30);
+    text(welcomeString, width / 2, 100);
+    pop();
+
+    push();
+    fill("white");
+    textAlign(CENTER, CENTER);
+    textSize(35);
+    text(gameString, width / 2, 820);
+    pop();
+
+    push();
+    fill("white");
+    textAlign(CENTER, CENTER);
+    textSize(35);
+    text(endString, 1300, 170);
+    pop();
+
 
     nextLevel();
 
