@@ -393,7 +393,9 @@ function collectTokens(token) {
 }
 
 function nextLevel() {
-    if (traveler.x - traveler.size > width) {
+    if (traveler.x - traveler.size > width &&
+        tokens.length == 0
+    ) {
         window.open("../waterLevel/index.html", "_self");
     }
 }
