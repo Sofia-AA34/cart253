@@ -16,7 +16,7 @@ let lavaLevelImg;
 const traveler = {
     fill: ('black'),
     // position
-    x: 50,
+    x: 80,
     y: 700,
     size: 100,
     // movement - does not move at first
@@ -30,7 +30,7 @@ const traveler = {
 
 // LAVA LEVEL 
 const wallGround = {
-    fill: ("#2d2114"),
+    fill: ("#0f0902"),
     x: 0,
     y: 700,
     width: 1400,
@@ -46,7 +46,7 @@ const wallCeilling = {
 }
 
 const lava1 = {
-    fill: ("#d4250b"),
+    fill: ("#f13a08"),
     x: 200,
     y: 700,
     width: 200,
@@ -54,7 +54,7 @@ const lava1 = {
 }
 
 const lava2 = {
-    fill: ("#d4250b"),
+    fill: ("#f13a08"),
     x: 600,
     y: 700,
     width: 150,
@@ -62,7 +62,7 @@ const lava2 = {
 }
 
 const lava3 = {
-    fill: ("#d4250b"),
+    fill: ("#f13a08"),
     x: 900,
     y: 700,
     width: 80,
@@ -70,7 +70,7 @@ const lava3 = {
 }
 
 const lava4 = {
-    fill: ("#d4250b"),
+    fill: ("#f13a08"),
     x: 1200,
     y: 700,
     width: 150,
@@ -78,7 +78,7 @@ const lava4 = {
 }
 
 const block1 = {
-    fill: ("#d1fb3b"),
+    fill: ("#fff704"),
     x: 350,
     y: 500,
     width: 100,
@@ -86,7 +86,7 @@ const block1 = {
 }
 
 const block2 = {
-    fill: ("#d1fb3b"),
+    fill: ("#fff704"),
     x: 10,
     y: 300,
     width: 150,
@@ -94,7 +94,7 @@ const block2 = {
 }
 
 const block3 = {
-    fill: ("#d1fb3b"),
+    fill: ("#fff704"),
     x: 650,
     y: 250,
     width: 150,
@@ -102,7 +102,7 @@ const block3 = {
 }
 
 const block4 = {
-    fill: ("#d1fb3b"),
+    fill: ("#fff704"),
     x: 1300,
     y: 50,
     width: 100,
@@ -110,7 +110,7 @@ const block4 = {
 }
 
 const block5 = {
-    fill: ("#d1fb3b"),
+    fill: ("#fff704"),
     x: 800,
     y: 550,
     width: 100,
@@ -118,7 +118,7 @@ const block5 = {
 }
 
 const block6 = {
-    fill: ("#d1fb3b"),
+    fill: ("#fff704"),
     x: 1200,
     y: 250,
     width: 200,
@@ -126,11 +126,11 @@ const block6 = {
 }
 
 let tokens = [
-    { x: 80, y: 250, size: 20, fill: ("#01043d") },
-    { x: 400, y: 450, size: 20, fill: ("#01043d") },
-    { x: 720, y: 310, size: 20, fill: ("#01043d") },
-    { x: 1080, y: 650, size: 20, fill: ("#01043d") },
-    { x: 1300, y: 350, size: 20, fill: ("#01043d") }
+    { x: 80, y: 250, size: 30, fill: ("#0bc8ed") },
+    { x: 400, y: 450, size: 30, fill: ("#0bc8ed") },
+    { x: 720, y: 310, size: 30, fill: ("#0bc8ed") },
+    { x: 1080, y: 650, size: 30, fill: ("#0bc8ed") },
+    { x: 1300, y: 350, size: 30, fill: ("#0bc8ed") }
 ]
 
 // lava  drops 
@@ -144,8 +144,8 @@ function createRain() {
     const newDrop = {
         x: random(0, width),
         y: -50,
-        size: random(5, 30),
-        fill: ("#dd3502"),
+        size: random(10, 30),
+        fill: ("#ed240a"),
     };
     return newDrop;
 }
