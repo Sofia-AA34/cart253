@@ -174,7 +174,7 @@ function draw() {
 
     image(waterLevelImg, 0, 0);
 
-    // gravity and ground 
+    // gravity and ground (sand)
     forceGravity();
     forceLand()
     createSand();
