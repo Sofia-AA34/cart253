@@ -34,7 +34,7 @@ const surface = {
 let obstacles = [];
 
 // time between the obsacles 
-let obstacleDelay = 0.5 * 1000;
+let obstacleDelay = 0.5 * 1500;
 
 function addObstacle() {
     const obstacle = createObstacle();
@@ -49,8 +49,8 @@ function createObstacle() {
         x: 1500,
         y: random(0, 800),
         width: 50,
-        height: random(50, 200),
-        fill: ("#79bf28"),
+        height: random(100, 350),
+        fill: ("#2d1f07"),
         velocity: {
             x: -5,
             y: 0,
@@ -77,11 +77,14 @@ function draw() {
 
     forceLand()
 
-    createSurface();
-
     for (let obstacle of obstacles) {
+        moveObstacle(obstacle);
         drawObstacle(obstacle);
     }
+
+    createSurface();
+
+
 
     // for all states
     createTraveler();
@@ -156,4 +159,8 @@ function drawObstacle(obstacle) {
     fill(obstacle.fill);
     rect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);
     pop();
+}
+
+function moveObstacle(obstacle) {
+    obstacle.x += obstacle.velocity.x;
 }
