@@ -2,8 +2,10 @@
  * Sabotage
  * Sofia Allashukurova
  * 
- * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
- * PLEASE REMOVE A GRADE FROM MY WORK IF IT'S GRADED!
+ * In the second level, Underwater, you must escape the angry 
+ * shoal of fish. Remember to collect white cyan tokens, 
+ * otherwise you can’t access the next level. Use the arrows
+ * on your keyboard to move.
  */
 
 "use strict";
