@@ -31,6 +31,14 @@ const platform = {
     height: 50,
 }
 
+let tokens = [
+    { x: 80, y: 250, size: 30, fill: ("#d6500d") },
+    { x: 400, y: 450, size: 30, fill: ("#d6500d") },
+    { x: 720, y: 310, size: 30, fill: ("#d6500d") },
+    { x: 1080, y: 650, size: 30, fill: ("#d6500d") },
+    { x: 1300, y: 350, size: 30, fill: ("#d6500d") }
+]
+
 
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
@@ -48,6 +56,10 @@ function draw() {
 
     stayOnPlatform();
     createPlatform();
+
+    for (let token of tokens) {
+        drawToken(token);
+    }
 
     // for all states
     createTraveler();
@@ -119,4 +131,12 @@ function stayOnPlatform() {
         traveler.y - traveler.size / 2 < platform.y + platform.height &&
         traveler.y + traveler.size / 2 > platform.y
     );
+}
+
+function drawToken(token) {
+    push();
+    noStroke();
+    fill(token.fill);
+    ellipse(token.x, token.y, token.size);
+    pop();
 }
