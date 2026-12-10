@@ -22,7 +22,7 @@ const traveler = {
         x: 0,
         y: 0,
     },
-    gravity: 0.5,
+    gravity: 0.8,
     gravitySpeed: 0,
 }
 
@@ -168,8 +168,11 @@ function draw() {
         drawToken(token);
     }
 
+
+
     // for all states
     createTraveler();
+    createCyanToken();
 
     // move the traveler left and right
     // right
@@ -220,10 +223,7 @@ function keyPressed() {
     // arrow up
     if (keyCode === 38) {
         traveler.gravitySpeed = -10;
-    }
-    // arrow down
-    if (keyCode === 40) {
-        traveler.gravitySpeed = 5;
+        // makes the traveler jump lower, aleardy carrying the tokens
     }
 }
 
@@ -368,6 +368,13 @@ function collectTokens(token) {
             tokens.splice(index, 1); // erases the touched token 
         }
     }
+}
+
+function createCyanToken() {
+    push();
+    fill("#0bc8ed");
+    ellipse(traveler.x + 10, traveler.y - 10, 30)
+    pop();
 }
 
 function nextLevel() {

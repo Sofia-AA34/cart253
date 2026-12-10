@@ -430,7 +430,7 @@ function overlapBlock(traveler, block) {
         traveler.x - traveler.size / 2 < block.x + block.width && // right
         traveler.x + traveler.size / 2 > block.x && // left
         traveler.y - traveler.size / 2 < block.y + block.height && // bottom
-        traveler.y + traveler.size / 2 > block.y // top
+        traveler.y + traveler.size / 2 > block.y // bottom
     );
 }
 
