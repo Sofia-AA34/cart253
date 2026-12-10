@@ -1,29 +1,30 @@
 /**
- * Title of Project
- * Author Name
+ * Sabotage
+ * Sofia Allashukurova
  * 
- * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
- * PLEASE REMOVE A GRADE FROM MY WORK IF IT'S GRADED!
+ * You’ve ended up in the Void. Read carefully.
+ * Small animation of the Traveler.
  */
 
 "use strict";
 
+// user (Traveler) properties - black ellipse 
 const traveler = {
+    // color
     fill: ('black'),
-    // position
+    // position and dimension
     x: -200,
     y: 450,
     size: 300,
     // movement
     velocity: {
-        x: 3,
-        y: 0,
+        x: 3, // moves from the left side of the canvas towards the right
+        y: 0, // doesn't move up or down
     },
 }
 
-
 /**
- * OH LOOK I DIDN'T DESCRIBE SETUP!!
+ * Creates the horizontal canvas
 */
 function setup() {
     createCanvas(1400, 900);
@@ -34,7 +35,7 @@ function setup() {
 */
 function draw() {
     background("#ffffff");
-    nextLevel();
+    // nextLevel();
 
     moveTraveler();
 
@@ -61,9 +62,9 @@ function moveTraveler() {
     traveler.x += traveler.velocity.x;
 }
 
-function nextLevel() {
-    if (traveler.x - traveler.size > width) {
-        window.open("../endLevel/index.html", "_self");
-    }
-}
+// function nextLevel() {
+//     if (traveler.x - traveler.size > width) {
+//         window.open("../endLevel/index.html", "_self");
+//     }
+// }
 

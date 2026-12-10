@@ -20,6 +20,8 @@ arrows on your keyboard to move.
 
 In the last level, Space, you must avoid the falling celestial bodies. Remember to collect the red tokens, otherwise you can’t access the next level. Use the arrows on your keyboard to move.
 
+You’ve ended up in the Void. Read carefully.
+
 ## Attribution
 
 > - This project uses [p5.js](https://p5js.org).
