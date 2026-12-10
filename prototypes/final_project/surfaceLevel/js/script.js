@@ -240,9 +240,10 @@ function attackTraveler(person) {
 
 function returnOrigin() {
     traveler.fill = "#ff2200"; // changes to red
+    traveler.size += 0.5;
 
     setTimeout(function () {
         traveler.fill = 'black' // fill turns back to black
         window.open("../surfaceLevel/index.html", "_self");
-    }, 1500); // ... 1.5s later 
+    }, 2000); // ... 1.5s later 
 }
