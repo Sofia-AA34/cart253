@@ -31,6 +31,8 @@ const platform = {
     height: 50,
 }
 
+let meteors = [];
+
 let tokens = [
     { x: 80, y: 750, size: 30, fill: ("#d6500d") },
     { x: 400, y: 450, size: 30, fill: ("#d6500d") },
@@ -39,12 +41,38 @@ let tokens = [
     { x: 1300, y: 350, size: 30, fill: ("#d6500d") }
 ]
 
+// time between the meteors 
+let meteorDelay = 0.5 * 2000;
+
+function addMeteor() {
+    const meteor = createMeteor();
+    meteors.push(meteor);
+
+    //set the new timeout 
+    setTimeout(addMeteor, meteorDelay);
+}
+
+function createMeteor() {
+    const newMeteor = {
+        x: random(0, 1400),
+        y: -200,
+        size: random(50, 250),
+        fill: ("#353537"),
+        velocity: {
+            x: random(-5, 5),
+            y: random(1, 5),
+        }
+    };
+    return newMeteor;
+}
 
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
 function setup() {
     createCanvas(1400, 900);
+
+    setTimeout(addMeteor, meteorDelay);
 }
 
 /**
@@ -60,6 +88,10 @@ function draw() {
     for (let token of tokens) {
         collectTokens(token);
         drawToken(token);
+    }
+
+    for (let meteor of meteors) {
+        drawMeteor(meteor);
     }
 
     // for all states
@@ -150,4 +182,12 @@ function collectTokens(token) {
             tokens.splice(index, 1);
         }
     }
+}
+
+function drawMeteor(meteor) {
+    push();
+    stroke("#d6500d");
+    fill(meteor.fill);
+    rect(meteor.x, meteor.y, meteor.size);
+    pop();
 }
