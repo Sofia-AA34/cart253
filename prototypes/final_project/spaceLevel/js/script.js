@@ -18,32 +18,40 @@ let welcomeString = "Well, there's not much higher you can go, is there?"
 let gameString = "You know what to do by now. Be careful around the meteors, you might get burned.";
 let tauntString = "Have you had enough already? You can barely move as it is…";
 
-
+// user (Traveler) properties - white ellipse user controls with the arrows on their keyboard 
 const traveler = {
+    // color
     fill: ('white'),
-    // position
+    // position and dimension
     x: 100,
     y: 0,
     size: 100,
-    // movement - does not move at first
+    // movement
     velocity: {
-        x: 0,
+        x: 0, // doesn't move without user's control 
         y: 0,
     },
     gravity: 0.8,
     gravitySpeed: 0,
 }
 
+// SPACE LEVEL 
+// platform (surface) the Traveler starts this level on, only solid thing in this level
 const platform = {
+    // color 
     fill: ("#3f4b67"),
+    // position and dimensions
     x: 10,
     y: 500,
     width: 200,
     height: 50,
 }
 
+// purple meteors that fall down from the top of the canvas
 let meteors = [];
 
+// Five red tokens the Traveler must collect
+// It is an array, but the coordinates aren't randomized  
 let tokens = [
     { x: 80, y: 750, size: 30, fill: ("#f6230b") },
     { x: 400, y: 450, size: 30, fill: ("#f6230b") },
@@ -52,23 +60,32 @@ let tokens = [
     { x: 1300, y: 350, size: 30, fill: ("#f6230b") }
 ]
 
-// time between the meteors 
+// time between the meteors falling down
 let meteorDelay = 0.5 * 2500;
 
+/**
+ * Creates and adds a meteor to the array 
+ */
 function addMeteor() {
     const meteor = createMeteor();
     meteors.push(meteor);
 
-    //set the new timeout 
+    // set the new timeout 
     setTimeout(addMeteor, meteorDelay);
 }
 
+/**
+ * Creates and returns a randomized meteor that will fall down from the top side of the canvas
+ */
 function createMeteor() {
     const newMeteor = {
+        // position and dimension
         x: random(0, 1400),
-        y: -200,
+        y: -200, // only from the top
         size: random(50, 250),
+        // color
         fill: ("#480f77"),
+        // movement 
         velocity: {
             x: random(-5, 5),
             y: random(1, 5),
@@ -78,42 +95,51 @@ function createMeteor() {
 }
 
 /**
- * OH LOOK I DIDN'T DESCRIBE SETUP!!
+ * Creates a horizontal canvas, loads the background image and adds the meteors according to the set Timeout
 */
 async function setup() {
+    // creates the canvas
     createCanvas(1400, 900);
 
-    // loads the backrgound image
+    // loads the background image
     spaceLevelImg = await loadImage("assets/images/spaceLevel.jpeg");
 
+    // sets the new Timeout for the meteors
     setTimeout(addMeteor, meteorDelay);
 }
 
 /**
- * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
+ * Displays the background image and draws the blue platform the Traveler can walk on
+ * Displays the Traveler, makes him affected by gravity and controled by the arrows on the keyboard
+ * Creates the falling meteors 
+ * Draws the tokens the Traveler must collect and erases them once they're touched
+ * Displays the text 
+ * Once the Traveler collects the tokens and reaches the exit, runs the Void Level
 */
 function draw() {
     background("#010711");
 
-
-
     image(spaceLevelImg, 0, 0);
 
+    // gravity
     forceGravity();
-
     stayOnPlatform();
-    createPlatform();
 
+    // red tokens
     for (let token of tokens) {
         collectTokens(token);
         drawToken(token);
     }
 
+    // meteors
     for (let meteor of meteors) {
         hitTraveler(meteor);
         fallMeteor(meteor);
         drawMeteor(meteor);
     }
+
+    // platform (solid surface)
+    createPlatform();
 
     // text to display
     push();
@@ -137,82 +163,88 @@ function draw() {
     text(tauntString, 440, 150);
     pop();
 
+    // runs the Void Level
     nextLevel();
 
-    // for all states
+    // Traveler
     createTraveler();
     createCyanToken();
     createWhiteToken();
     createYellowToken();
 
-    // move the traveler left and right
+    // Moves the Traveler left and right with the arrows on the keyboard
     // right
     if (keyIsDown(RIGHT_ARROW)) {
         traveler.x += 3;
     }
-    // to the left
+    // left
     if (keyIsDown(LEFT_ARROW)) {
         traveler.x -= 3;
     }
 }
 
-// for all levels
-// user 
+/**
+ * Creates the Traveler according to it's properties - white ellipse
+ */
 function createTraveler() {
     push();
     strokeWeight(5);
     fill(traveler.fill);
     ellipse(traveler.x, traveler.y, traveler.size);
     pop();
-
-    // // constrain the y of the traveler for the ceilling
-    // if (traveler.y - (traveler.size / 2) < (wallCeilling.y + wallCeilling.height))
-    //     traveler.gravitySpeed *= -1;
 }
 
-// implements gravity on the traveler (user)
+/**
+ * Implements gravity on the Traveler
+ */
 function forceGravity() {
     traveler.gravitySpeed += traveler.gravity;
     traveler.x += traveler.velocity.x;
     traveler.y += traveler.velocity.y + traveler.gravitySpeed;
 }
 
-
-// makes the traveler move with the keyboards arrows
+/**
+ * Makes the Traveler jump/fly when "arrow up" is pressed on the keyboard
+ */
 function keyPressed() {
     // arrow up
     if (keyCode === 38) {
-        traveler.gravitySpeed = -7;
-    }
-    // arrow down
-    if (keyCode === 40) {
-        traveler.gravitySpeed = 10;
+        traveler.gravitySpeed = -7; // even lower than in the three previous levels
     }
 }
 
+/**
+ * Draws the platform (solid surface) according to it's properties
+ * Makes the Traveler land on the paltform and not fall through the canvas immediately
+ */
 function createPlatform() {
     push();
     fill(platform.fill);
     rect(platform.x, platform.y, platform.width, platform.height);
     pop();
 
+    // checks top side of the platform
     if (
         stayOnPlatform() &&
         traveler.gravitySpeed > 0 && // traveler going down 
         traveler.y < platform.y) {
         traveler.y = platform.y - traveler.size / 2;
-        traveler.gravitySpeed = 0; // stops moving up or down 
+        traveler.gravitySpeed = 0; // Helps it not stick to the platform
     }
 
+    // checks bottom side of the platform
     else if (
         stayOnPlatform() &&
         traveler.gravitySpeed < 0 && // traveler going up
         traveler.y > platform.y + platform.height) {
         traveler.y = platform.y + platform.height + traveler.size / 2;
-        traveler.gravitySpeed = 0;
+        traveler.gravitySpeed = 0; // Helps it not stick to the platform
     }
 }
 
+/**
+ * Checks overlap between the Traveler and the platform
+ */
 function stayOnPlatform() {
     return (
         traveler.x - traveler.size / 2 < platform.x + platform.width &&
@@ -222,6 +254,9 @@ function stayOnPlatform() {
     );
 }
 
+/**
+ * Draws the red tokens the Traveler is supposed to collect 
+ */
 function drawToken(token) {
     push();
     noStroke();
@@ -230,16 +265,23 @@ function drawToken(token) {
     pop();
 }
 
+/**
+ * Checks if the Traveler touches the tokens
+ * If so, removes the touched token
+ */
 function collectTokens(token) {
     for (let token of tokens) {
         const d = dist(traveler.x, traveler.y, token.x, token.y);
         if (d < traveler.size / 2 + token.size) {
             const index = tokens.indexOf(token);
-            tokens.splice(index, 1);
+            tokens.splice(index, 1); // erases the touched token 
         }
     }
 }
 
+/**
+ * Draws the purple falling down meteors according to their properties
+ */
 function drawMeteor(meteor) {
     push();
     stroke("#ce764a");
@@ -249,28 +291,41 @@ function drawMeteor(meteor) {
     pop();
 }
 
+/**
+ * Moves the meteors by their velocity - makes them fall down
+ */
 function fallMeteor(meteor) {
     meteor.x += meteor.velocity.x;
     meteor.y += meteor.velocity.y;
 }
 
+/**
+ * Checks the overlap between the Traveler and the meteors
+ * If he is touched, errases the meteor that touched him and runs the returnOrigin function
+ */
 function hitTraveler(meteor) {
     for (let meteor of meteors) {
         const d = dist(traveler.x, traveler.y, meteor.x, meteor.y);
         if (d < traveler.size / 2 + meteor.size / 2) {
             returnOrigin();
+            const index = meteors.indexOf(meteor);
+            meteors.splice(index, 1); // erases the meteor that touched the Traveler 
         }
     }
 }
 
+/**
+ * If the Traveler is touched by any of the meteors, he turns red
+ * 1.5 seconds later, he respawns in his original position and turns back to black
+ */
 function returnOrigin() {
     traveler.fill = "#ff2200"; // changes to red
 
     setTimeout(function () {
         traveler.fill = 'white' // fill turns back to black
-        traveler.x = 100;
+        traveler.x = 100; // original position
         traveler.y = 400;
-    }, 2000); // ... 1.5s later 
+    }, 1500); // ... 1.5s later 
 }
 
 /**
@@ -303,8 +358,12 @@ function createYellowToken() {
     pop();
 }
 
+/**
+ * Runs the Space Level once the Traveler collects all the tokens and reaches the exit (right edge of the canvas)
+ */
 function nextLevel() {
-    if (traveler.x - traveler.size > width) {
+    if (traveler.x - traveler.size > width &&
+        tokens.length == 0) { // tokens array is empty
         window.open("../voidLevel/index.html", "_self");
     }
 }
