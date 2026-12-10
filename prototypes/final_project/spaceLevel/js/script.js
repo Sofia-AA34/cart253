@@ -233,3 +233,9 @@ function returnOrigin() {
         traveler.y = 400;
     }, 2000); // ... 1.5s later 
 }
+
+function nextLevel() {
+    if (traveler.x - traveler.size > width) {
+        window.open("../voidLevel/index.html", "_self");
+    }
+}
