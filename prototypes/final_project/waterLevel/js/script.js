@@ -1,12 +1,15 @@
 /**
- * Title of Project
- * Author Name
+ * Sabotage
+ * Sofia Allashukurova
  * 
  * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
  * PLEASE REMOVE A GRADE FROM MY WORK IF IT'S GRADED!
  */
 
 "use strict";
+
+// Background image used for the waterLevel 
+let waterLevelImg; // underwater
 
 const traveler = {
     fill: ('black'),
@@ -98,8 +101,11 @@ function createNutriment() {
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
-function setup() {
+async function setup() {
     createCanvas(1400, 900);
+
+    // loads the backrgound image
+    waterLevelImg = await loadImage("assets/images/water_level.jpeg");
 
     for (let i = 0; i < 15; i++) {
         fishes.push(createFish());
@@ -118,6 +124,8 @@ function setup() {
 */
 function draw() {
     background("#8bace9");
+
+    image(waterLevelImg, 0, 0);
     forceGravity();
 
     forceLand()
