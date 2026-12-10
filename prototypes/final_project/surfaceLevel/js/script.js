@@ -2,8 +2,11 @@
  * Sabotage
  * Sofia Allashukurova
  * 
- * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
- * PLEASE REMOVE A GRADE FROM MY WORK IF IT'S GRADED!
+ * In the third level, Surface, you must avoid the bombs
+ * launched at you while getting past the obstacles in 
+ * your way. Remember to collect the yellow tokens, 
+ * otherwise you can’t access the next level. Use the 
+ * arrows on your keyboard to move.
  */
 
 "use strict";
