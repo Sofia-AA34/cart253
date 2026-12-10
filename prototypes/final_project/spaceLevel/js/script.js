@@ -160,6 +160,14 @@ function createPlatform() {
         traveler.y = platform.y - traveler.size / 2;
         traveler.gravitySpeed = 0; // stops moving up or down 
     }
+
+    else if (
+        stayOnPlatform() &&
+        traveler.gravitySpeed < 0 && // traveler going up
+        traveler.y > platform.y + platform.height) {
+        traveler.y = platform.y + platform.height + traveler.size / 2;
+        traveler.gravitySpeed = 0;
+    }
 }
 
 function stayOnPlatform() {
