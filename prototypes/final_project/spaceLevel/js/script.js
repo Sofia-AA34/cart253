@@ -14,7 +14,7 @@ let spaceLevelImg; // space
 const traveler = {
     fill: ('white'),
     // position
-    x: 70,
+    x: 100,
     y: 0,
     size: 100,
     // movement - does not move at first
@@ -22,13 +22,13 @@ const traveler = {
         x: 0,
         y: 0,
     },
-    gravity: 0.5,
+    gravity: 0.8,
     gravitySpeed: 0,
 }
 
 const platform = {
     fill: ('white'),
-    x: 0,
+    x: 10,
     y: 500,
     width: 200,
     height: 50,
@@ -242,7 +242,7 @@ function returnOrigin() {
 
     setTimeout(function () {
         traveler.fill = 'white' // fill turns back to black
-        traveler.x = 70;
+        traveler.x = 100;
         traveler.y = 400;
     }, 2000); // ... 1.5s later 
 }
