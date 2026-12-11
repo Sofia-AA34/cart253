@@ -14,7 +14,7 @@ let secondString = "You stole things that never belonged to you, even if they he
 let thirdString = "You destroyed the balance in the world.";
 let fourthString = "You might not remember, but it’s not your first time here… ";
 let fifthString = "You caused the obstacles from which you ran…";
-let sixthString = "Your greed is the cause of your own demise…";
+let sixthString = "Your greed is the cause of your own demise.";
 
 // user (Traveler) properties - black ellipse 
 const traveler = {
@@ -26,7 +26,7 @@ const traveler = {
     size: 300,
     // movement
     velocity: {
-        x: 1, // moves from the left side of the canvas towards the right
+        x: 1.5, // moves from the left side of the canvas towards the right
         y: 0, // doesn't move up or down
     },
 }
@@ -39,11 +39,16 @@ function setup() {
 }
 
 /**
- * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
+ * Creates a white background and displays the Traveler that moves from the left to the right side of the canvas
+ * Draws the four categories of tokens the Traveler carries
+ * Displays the text
+ * Runs the End Level once the Traveler reaches the right edge of the canvas
 */
 function draw() {
     background("#ffffff");
-    // nextLevel();
+
+    // Runs the end Level
+    nextLevel();
 
     // Traveler
     moveTraveler();
@@ -143,9 +148,9 @@ function createRedToken() {
     pop();
 }
 
-// function nextLevel() {
-//     if (traveler.x - traveler.size > width) {
-//         window.open("../endLevel/index.html", "_self");
-//     }
-// }
+function nextLevel() {
+    if (traveler.x - traveler.size > width) {
+        window.open("../endLevel/index.html", "_self");
+    }
+}
 
