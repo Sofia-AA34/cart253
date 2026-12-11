@@ -190,6 +190,19 @@ This website is designed to collect and showcase my prototyping work in CART253.
 
 [Reflective Journal](journal.md)
 
+## Final Project - Sabotage
+
+<img style="width: 60%; margin: auto;" src="images/Sabotage_ss.png">
+
+[View online](https://sofia-aa34.github.io/cart253/prototypes/Sabotage/lavaLevel/)
+
+[View code](https://github.com/Sofia-AA34/cart253/tree/main/prototypes/Sabotage)
+
+
+
+
+
+
 
 
 
