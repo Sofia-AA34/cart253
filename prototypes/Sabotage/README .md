@@ -24,6 +24,11 @@ You’ve ended up in the Void. Read carefully.
 
 You crash back to the Underground Level.
 
+My inspiration came from childhood games I used to love when I was younger on the Friv website, such as FireBoy and WaterGirl, Flappy Bird, Bad Ice Cream and Snail Bob. I think that because those games had so many different levels, sometimes across different settings, I wanted to have a similar design. My progression is: Underground → Underwater → 
+Surface → Space and back down to the Underground. 
+
+I was also inspired by some of my earlier prototypes, especially the last ones we had to make, such as “Don’t Let Them Eat You”, “Dash and Dodge”, “Under the Microscope” and “Be Bird, Be Free”. I had a lot of fun (and trouble) with them and realized that I wanted to create an adventure / survival prototype for my final project.
+
 ## Attribution
 
 > - This project uses [p5.js](https://p5js.org).
