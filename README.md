@@ -198,6 +198,10 @@ This website is designed to collect and showcase my prototyping work in CART253.
 
 [View code](https://github.com/Sofia-AA34/cart253/tree/main/prototypes/Sabotage)
 
+## Journal Entry 
+
+[Reflective Journal](journal.md)
+
 
 
 
