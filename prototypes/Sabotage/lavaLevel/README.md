@@ -2,7 +2,7 @@
 
 Sofia Allashukurova
 
-[View this project online](https://sofia-aa34.github.io/cart253/prototypes/final_project/template-p5-project/)
+[View this project online](https://sofia-aa34.github.io/cart253/prototypes/Sabotage/lavaLevel/)
 
 ## Description
 
