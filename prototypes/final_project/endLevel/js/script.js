@@ -43,9 +43,13 @@ async function setup() {
 /**
  * Displays the background image and the Traveler falling down 
  * Displays the text
+ * Runs the Underground (lava) Level once the Traveler reaches the left bottom edge of the canvas
 */
 function draw() {
     background("#010711");
+
+    // Runs the end Level
+    nextLevel();
 
     image(endLevelImg, 0, 0);
 
@@ -80,4 +84,13 @@ function createTraveler() {
 function fallTraveler() {
     traveler.x += traveler.velocity.x;
     traveler.y += traveler.velocity.y;
+}
+
+/**
+ * Runs the Underground (lava) Level once the Traveler reaches the bottom left edge of the canvas
+ */
+function nextLevel() {
+    if (traveler.x + traveler.size < 0) {
+        window.open("../lavaLevel/index.html", "_self");
+    }
 }

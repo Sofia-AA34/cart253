@@ -148,6 +148,9 @@ function createRedToken() {
     pop();
 }
 
+/**
+ * Runs the End Level once the Traveler reaches the right edge of the canvas
+ */
 function nextLevel() {
     if (traveler.x - traveler.size > width) {
         window.open("../endLevel/index.html", "_self");
