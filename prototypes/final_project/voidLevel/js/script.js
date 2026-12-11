@@ -8,17 +8,25 @@
 
 "use strict";
 
+// Text to display on the canvas
+let firstString = "What did you expect was going to happen?";
+let secondString = "You stole things that never belonged to you, even if they helped you survive.";
+let thirdString = "You destroyed the balance in the world.";
+let fourthString = "You might not remember, but it’s not your first time here… ";
+let fifthString = "You caused the obstacles from which you ran…";
+let sixthString = "Your greed is the cause of your own demise…";
+
 // user (Traveler) properties - black ellipse 
 const traveler = {
     // color
     fill: ('black'),
     // position and dimension
-    x: 500,
-    y: 450,
+    x: -200,
+    y: 700,
     size: 300,
     // movement
     velocity: {
-        x: 2, // moves from the left side of the canvas towards the right
+        x: 1, // moves from the left side of the canvas towards the right
         y: 0, // doesn't move up or down
     },
 }
@@ -38,14 +46,27 @@ function draw() {
     // nextLevel();
 
     // Traveler
-    // moveTraveler();
+    moveTraveler();
     createTraveler();
 
     // Tokens the Traveler carries
     createCyanToken();
+    createRedToken();
     createWhiteToken();
     createYellowToken();
-    createRedToken();
+
+    // text to display
+    push();
+    fill("#000000");
+    textAlign(CENTER, CENTER);
+    textSize(40);
+    text(firstString, width / 2, 20);
+    text(secondString, width / 2, 100);
+    text(thirdString, width / 2, 180);
+    text(fourthString, width / 2, 260);
+    text(fifthString, width / 2, 340);
+    text(sixthString, width / 2, 420);
+    pop();
 }
 
 /**
