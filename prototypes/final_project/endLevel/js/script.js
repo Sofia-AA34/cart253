@@ -11,6 +11,10 @@
 // Background image used for the End Level 
 let endLevelImg; // explosion
 
+// Text to display on the canvas
+let firstString = "The tokens were too heavy to carry.";
+let secondString = "Does it all start making sense now?";
+
 // user (Traveler) properties - white ellipse 
 const traveler = {
     // color
@@ -46,6 +50,15 @@ function draw() {
 
     fallTraveler();
     createTraveler();
+
+    // text to display
+    push();
+    fill("#ffffff");
+    textAlign(CENTER, CENTER);
+    textSize(50);
+    text(firstString, width / 2, 50);
+    text(secondString, width / 2, 150);
+    pop();
 }
 
 /**
