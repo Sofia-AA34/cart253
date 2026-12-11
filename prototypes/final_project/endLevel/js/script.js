@@ -22,7 +22,7 @@ const traveler = {
     // position and dimension
     x: 1500,
     y: 0,
-    size: 100,
+    size: 200,
     // movement
     velocity: {
         x: -5,
@@ -41,13 +41,15 @@ async function setup() {
 }
 
 /**
- * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
+ * Displays the background image and the Traveler falling down 
+ * Displays the text
 */
 function draw() {
     background("#010711");
 
     image(endLevelImg, 0, 0);
 
+    // Traveler
     fallTraveler();
     createTraveler();
 
