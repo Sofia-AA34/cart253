@@ -22,6 +22,8 @@ In the last level, Space, you must avoid the falling celestial bodies. Remember 
 
 You’ve ended up in the Void. Read carefully.
 
+You crash back to the Underground Level.
+
 ## Attribution
 
 > - This project uses [p5.js](https://p5js.org).
